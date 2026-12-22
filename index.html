@@ -1069,18 +1069,13 @@ footer .bot{display:flex;justify-content:space-between;padding-top:30px;font-siz
       <div class="fl-logo"><span class="logo"></span><b data-t="213">Au Gré<br>du Vin</b></div>
       <div><h6 data-t="214">Visiter</h6><ul><li data-t="215">20 rue de Pétérinck</li><li data-t="216">59800 Lille</li><li data-t="217">02 30 99 87 22</li></ul></div>
       <div><h6 data-t="218">Explorer</h6><ul><li><a href="#/cave" data-t="219">La cave</a></li><li><a href="#/deguster" data-t="220">Restauration</a></li><li><a href="#/degustation" data-t="221">Dégustation</a></li><li><a href="#/agenda" data-t="222">Agenda</a></li><li><a href="#/privatiser" data-t="223">Privatiser</a></li><li><a href="#/infos" data-t="224">Nous trouver</a></li></ul></div>
-      <div id="nl"><h6 style="margin-bottom:16px" data-t="225">La lettre de la cave</h6><form onsubmit="event.preventDefault();sendForm(\'lettre\',{email:this.querySelector(\'input\').value});this.innerHTML='&lt;p style=\'padding:14px 0\'&gt;Merci, à bientôt !&lt;/p&gt;'"><input type="email" placeholder="Ton e-mail" required=""><button data-t="226">S'inscrire →</button></form></div>
+      <div id="nl"><h6 style="margin-bottom:16px" data-t="225">La lettre de la cave</h6><form onsubmit="event.preventDefault();sendForm('lettre',{email:this.querySelector('input').value});this.innerHTML='&lt;p&gt;Merci, à bientôt !&lt;/p&gt;'"><input type="email" placeholder="Ton e-mail" required=""><button data-t="226">S'inscrire →</button></form></div>
     </div>
     <div class="giant" data-t="227">Au Gré du Vin</div>
     <div class="bot"><span data-t="228">© Au Gré du Vin · L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</span><span data-t="229">Mentions légales · Instagram</span></div>
   </div>
 </footer>
 
-<!-- Formulaires pour Netlify (invisibles) -->
-<form name="reservation" data-netlify="true" hidden=""><input name="type"><input name="evenement"><input name="jour"><input name="heure"><input name="personnes"><input name="nom"><input name="telephone"><input name="email"><textarea name="message"></textarea></form>
-<form name="privatisation" data-netlify="true" hidden=""><input name="type"><input name="evenement"><input name="jour"><input name="heure"><input name="depart"><input name="personnes"><input name="nom"><input name="telephone"><input name="email"><textarea name="message"></textarea></form>
-<form name="lettre" data-netlify="true" hidden=""><input name="email"></form>
-<form name="mise-de-cote" data-netlify="true" hidden=""><input name="numero"><textarea name="bouteilles"></textarea><input name="total"><input name="nom"><input name="telephone"><input name="email"><textarea name="message"></textarea></form>
 
 <!-- Réservation -->
 <div class="veil" id="veil"></div>
@@ -1924,10 +1919,11 @@ function days(){const o=[],d=new Date();for(let i=0;i<21;i++){const x=new Date(d
 function slots(date){const h=HOURS[date.getDay()];if(!h)return[];const a=toMin(h[0]),b=toMin(h[1])-90,o=[];for(let m=Math.ceil(a/30)*30;m<=b;m+=30)o.push(String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"));
  const n=new Date();if(date.toDateString()===n.toDateString()){const nm=n.getHours()*60+n.getMinutes()+30;return o.filter(s=>toMin(s)>nm)}return o}
 const full=(d,s)=>(d.getDate()*3+toMin(s)/30)%7===0;
-/* Envoi des formulaires (Netlify Forms : les demandes arrivent par e-mail) */
+/* Envoi des formulaires : un script Google transmet chaque demande par e-mail */
+const ENVOI="https://script.google.com/macros/s/AKfycbz5U5QUrWfNEx_nGHsMdJP68bri51JM6XoiFhY5yg1ivJW4fxzTtPsme5x67gR7yszMWA/exec";
 function sendForm(name,data){
  const body=new URLSearchParams({"form-name":name,...data}).toString();
- return fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body}).then(r=>r.ok).catch(()=>false);
+ return fetch(ENVOI,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body}).then(r=>r.json()).then(j=>j.ok===true).catch(()=>false);
 }
 function renderB(){
  $$(".m-steps i").forEach((el,i)=>el.classList.toggle("on",i<=B.step));

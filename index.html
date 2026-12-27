@@ -93,7 +93,11 @@ img,svg{display:block}
 .hero h1 span{display:block}
 .hero h1 em{font-style:italic;text-transform:none;letter-spacing:0;color:var(--brique)}
 .hero .sub{margin:30px 0 38px;max-width:440px;font-size:16px;line-height:1.7;color:#4a4d4b}
-.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero .ctas,.resa{container-type:inline-size;display:flex;gap:8px;width:100%}
+.hero .ctas .btn,.resa .btn{flex:1 1 auto;display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;margin:0!important;padding:1.6em 1.1em!important;letter-spacing:.1em!important;font-size:clamp(9px,1.72cqw,11.5px)!important;line-height:1.35}
+.resa{max-width:520px}.resa .btn{font-size:clamp(9px,2.1cqw,11px)!important}
+@container (max-width:515px){.hero .ctas .btn{white-space:normal;text-wrap:balance;flex:1 1 0;padding:1.3em .5em!important;letter-spacing:.06em!important}}
+@container (max-width:400px){.resa .btn{white-space:normal;text-wrap:balance;flex:1 1 0;padding:1.3em .8em!important;font-size:10.5px!important}}
 .hero .meta{display:flex;gap:30px;margin-top:56px;padding-top:26px;border-top:1px solid rgba(27,29,28,.15);flex-wrap:wrap;font-size:13px}
 .hero .meta b{display:block;font-family:var(--serif);font-weight:400;font-size:22px}
 .pill{display:inline-flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;margin-bottom:26px}
@@ -548,8 +552,8 @@ footer .bot{display:flex;justify-content:space-between;padding-top:30px;font-siz
 .m-body{padding:30px 40px 40px;overflow-y:auto;flex:1}
 .m-l{font-size:10px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;margin:26px 0 12px;opacity:.7}
 .m-l:first-child{margin-top:0}
-.types{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.type{border:1px solid rgba(27,29,28,.18);padding:18px 10px;text-align:center;transition:.25s}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.type{border:1px solid rgba(27,29,28,.18);padding:18px 6px;text-align:center;transition:.25s}
 .type .ill{height:44px;margin:0 auto 10px;color:var(--ink)}
 .type b{display:block;font-size:13px;font-weight:600}
 .type small{font-size:11px;opacity:.55}
@@ -816,7 +820,7 @@ html:lang(nl) .hours li.today span:first-child:after{content:" · vandaag"}
 <header class="hdr" id="hdr">
   <div class="left"><button class="menu-b" id="openMenu"><i></i><span data-t="1">Menu</span></button><a href="#/" class="brand"><span class="logo"></span><b data-t="2">Au Gré du Vin</b></a></div>
   <nav class="nav mid"><a href="#/deguster" data-nav="deguster" data-t="4">Restauration</a><i data-t="5">/</i><a href="#/degustation" data-nav="degustation" class="c1" data-t="6">Dégustation</a><a href="#/cave" data-nav="cave" data-t="3">La cave</a><a href="#/agenda" data-nav="agenda" data-t="7">Agenda</a><a href="#/privatiser" data-nav="privatiser" class="c1" data-t="8">Privatiser</a><a href="#/infos" data-nav="infos" data-t="9">Nous trouver</a></nav>
-  <div class="right"><div class="lg" role="group" aria-label="Français, English, Nederlands"><div class="lg-in"><button type="button" class="on" data-lg="fr" lang="fr" title="Français">FR</button><i>/</i><button type="button" data-lg="en" lang="en" title="English">EN</button><i>/</i><button type="button" data-lg="nl" lang="nl" title="Nederlands">NL</button></div></div><a href="#" class="bk" data-book="degust" data-t="10">Réserver<span class="bk-l"> une dégustation</span></a></div>
+  <div class="right"><div class="lg" role="group" aria-label="Français, English, Nederlands"><div class="lg-in"><button type="button" class="on" data-lg="fr" lang="fr" title="Français">FR</button><i>/</i><button type="button" data-lg="en" lang="en" title="English">EN</button><i>/</i><button type="button" data-lg="nl" lang="nl" title="Nederlands">NL</button></div></div><a href="#" class="bk" data-book="table" data-t="10">Réserver</a></div>
 </header>
 
 <div class="ov" id="ov">
@@ -830,7 +834,7 @@ html:lang(nl) .hours li.today span:first-child:after{content:" · vandaag"}
     <a href="#/privatiser" data-nav="privatiser" data-t="17"><small>06</small>Privatiser</a>
     <a href="#/infos" data-nav="infos" data-t="18"><small>07</small>Nous trouver</a>
   </nav>
-  <div class="side"><div data-ill="grapes" class="ill-slot"></div><p data-t="19">20 rue au Péterinck<br>Vieux-Lille</p><a href="#/degustation" class="btn light" data-t="20">Réserver une dégustation</a></div>
+  <div class="side"><div data-ill="grapes" class="ill-slot"></div><p data-t="19">20 rue au Péterinck<br>Vieux-Lille</p><div style="display:grid;gap:12px"><a href="#" class="btn light" style="text-align:center" data-book="table" data-t="435">Réserver une table</a><a href="#/degustation" class="btn light" style="text-align:center" data-t="20">Réserver une dégustation</a></div></div>
 </div>
 
 <main class="page" data-page="accueil">
@@ -851,7 +855,7 @@ html:lang(nl) .hours li.today span:first-child:after{content:" · vandaag"}
     <div class="pill" id="pill"><i></i><span data-t="21">…</span></div>
     <h1 class="disp"><span data-t="22">une cave,</span><span data-t="23">une table,</span><span><em data-t="24">un quartier.</em></span></h1>
     <p class="sub" data-t="25">Des vins d'artisans choisis un par un, à emporter ou à boire sur place, au cœur du Vieux-Lille.</p>
-    <div class="ctas"><a href="#/degustation" class="btn solid" data-t="26">Réserver une dégustation</a><a href="#/cave" class="btn line" data-t="27">Explorer la cave</a></div>
+    <div class="ctas"><a href="#" class="btn solid" data-book="table" data-t="434">Réserver une table</a><a href="#/degustation" class="btn line" data-t="26">Réserver une dégustation</a><a href="#/cave" class="btn line" data-t="27">Explorer la cave</a></div>
     <div class="meta"><div data-t="28"><b>4,8 ★</b>330 avis Google</div><div data-t="29"><b>140</b>références</div><div data-t="30"><b>Mar → Dim</b>dès 11h le samedi</div></div>
     <div class="scroll-hint" data-t="31"><i></i>Défiler</div>
   </div>
@@ -981,7 +985,7 @@ html:lang(nl) .hours li.today span:first-child:after{content:" · vandaag"}
       <li><span data-t="90">Huîtres x 4/6/8<small>Poivre, vinaigre de riz &amp; persil.</small></span><i></i><b data-t="91">10/12/16 €</b></li>
       <li><span data-t="92">Planche mixte<small>Selon l'arrivage !</small></span><i></i><b data-t="93">25 €</b></li>
     </ul>
-    <div style="margin-top:44px" class="rv"><p class="noresa" data-t="94">Pas besoin de réserver pour boire un verre ou manger : passe nous voir.</p><a href="#/degustation" class="btn light" data-t="95">Réserver une dégustation</a></div>
+    <div style="margin-top:44px" class="rv"><p class="noresa" data-t="94">Tu peux réserver ta table, ou passer nous voir directement.</p><div class="resa"><a href="#" class="btn light" data-book="table" data-t="436">Réserver une table</a><a href="#/degustation" class="btn light" data-t="95">Réserver une dégustation</a></div></div>
   </div>
 </section>
 
@@ -1811,9 +1815,9 @@ fr: Selon l'arrivage !
 en: Depending on what’s in!
 nl: Afhankelijk van de aanvoer!
 
-fr: Pas besoin de réserver pour boire un verre ou manger : passe nous voir.
-en: No need to book for a drink or a bite: just drop by.
-nl: Reserveren hoeft niet om iets te drinken of te eten: kom gewoon langs.
+fr: Tu peux réserver ta table, ou passer nous voir directement.
+en: You can book a table, or simply drop by.
+nl: Je kunt een tafel reserveren of gewoon langskomen.
 
 fr: Dans l'assiette
 en: On the plate
@@ -2418,6 +2422,26 @@ nl: E-mail
 fr: Type d'événement, budget, envies…
 en: Type of event, budget, wishes…
 nl: Soort evenement, budget, wensen…
+
+fr: 1 pers.
+en: 1 person
+nl: 1 pers.
+
+fr: Table
+en: Table
+nl: Tafel
+
+fr: De 1 à 12
+en: 1 to 12
+nl: 1 tot 12
+
+fr: 1 à 12 personnes
+en: 1 to 12 people
+nl: 1 tot 12 personen
+
+fr: Réserver une table
+en: Book a table
+nl: Reserveer een tafel
 
 fr: Une allergie, une occasion ? (facultatif)
 en: Any allergies, a special occasion? (optional)
@@ -3366,7 +3390,7 @@ addEventListener("resize",surplace);addEventListener("hashchange",()=>setTimeout
 $(".surplace img").decode().then(surplace,()=>{});if(document.fonts)document.fonts.ready.then(surplace);
 
 /* =================== Réservation =================== */
-const TYPES={degust:{i:"grapes",l:"Dégustation",s:"De 2 à 12"},privat:{i:"bottle",l:"Privatiser",s:"Jusqu'à 50"}};
+const TYPES={table:{i:"table",l:"Table",s:"De 1 à 12"},degust:{i:"grapes",l:"Dégustation",s:"De 2 à 12"},privat:{i:"bottle",l:"Privatiser",s:"Jusqu'à 50"}};
 let B={};
 function openBook(t,ev){if(!TYPES[t])t="degust";B={type:t,ev:ev||"",step:0,day:null,slot:null,end:null,ppl:t==="privat"?20:2,name:"",mail:"",tel:"",msg:""};renderB();$("#veil").classList.add("show");$("#modal").classList.add("show");$("#ov").classList.remove("open")}
 function closeB(){$("#veil").classList.remove("show");$("#modal").classList.remove("show")}
@@ -3375,7 +3399,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-book]");if
 const PSLOTS=(()=>{const o=[];for(let m=600;m<=1560;m+=30){const h=Math.floor(m/60)%24;o.push(String(h).padStart(2,"0")+":"+String(m%60).padStart(2,"0"))}return o})();
 const PORD=s=>{const m=toMin(s);return m<600?m+1440:m};
 const HRANGE=()=>B.type==="privat"&&B.end?T("de {a} à {b}",{a:fmtH(B.slot),b:fmtH(B.end)}):T("à {h}",{h:fmtH(B.slot)});
-const RESUME=()=>`${jour(B.day.getDay())} ${B.day.getDate()}/${B.day.getMonth()+1} ${HRANGE()} · ${T("{n} pers.",{n:B.ppl})}`;
+const RESUME=()=>`${jour(B.day.getDay())} ${B.day.getDate()}/${B.day.getMonth()+1} ${HRANGE()} · ${(B.ppl===1?T("1 pers."):T("{n} pers.",{n:B.ppl}))}`;
 function days(){const o=[],d=new Date();for(let i=0;i<21;i++){const x=new Date(d);x.setDate(d.getDate()+i);o.push(x)}return o}
 function slots(date){const h=HOURS[date.getDay()];if(!h)return[];const a=toMin(h[0]),b=toMin(h[1])-90,o=[];for(let m=Math.ceil(a/30)*30;m<=b;m+=30)o.push(String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"));
  const n=new Date();if(date.toDateString()===n.toDateString()){const nm=n.getHours()*60+n.getMinutes()+30;return o.filter(s=>toMin(s)>nm)}return o}
@@ -3385,21 +3409,21 @@ const ENVOI="https://script.google.com/macros/s/AKfycbz5U5QUrWfNEx_nGHsMdJP68bri
 function sendForm(name,data){
  const body=new URLSearchParams({"form-name":name,...data}).toString();
  return fetch(ENVOI,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body}).then(r=>r.json()).then(j=>j.ok===true).catch(()=>false).then(ok=>{
-  if(ok)compte({a:{reservation:"Demande de dégustation",privatisation:"Demande de privatisation",lettre:"Inscription à la lettre"}[name]});
+  if(ok)compte({a:{reservation:data.type==="Table"?"Demande de table":"Demande de dégustation",privatisation:"Demande de privatisation",lettre:"Inscription à la lettre"}[name]});
   return ok});
 }
 function renderB(){
  $$(".m-steps i").forEach((el,i)=>el.classList.toggle("on",i<=B.step));
- $("#mT").textContent=B.type==="privat"?"Privatiser":"Dégustation";
+ $("#mT").textContent=TYPES[B.type].l;
  $("#mS").textContent=B.ev||"20 rue au Péterinck · Vieux-Lille";
  const M=$("#mB");
  if(B.step===0){const ds=days();
   M.innerHTML=`<div class="m-l">Je réserve</div><div class="types">${Object.entries(TYPES).map(([k,v])=>`<button class="type ${B.type===k?"on":""}" data-t="${k}">${ILL[v.i]()}<b>${v.l}</b><small>${v.s}</small></button>`).join("")}</div>
   <div class="m-l">Quel jour ?</div><div class="days">${ds.map((d,i)=>`<button class="day ${B.day&&B.day.toDateString()===d.toDateString()?"on":""}" data-d="${i}" ${HOURS[d.getDay()]&&(B.type==="privat"||slots(d).length)?"":"disabled"}><small>${i===0?"Auj.":jourC(d.getDay())}</small><b>${d.getDate()}</b></button>`).join("")}</div>
   ${B.day?(B.type==="privat"?`<div class="m-l">Heure d'arrivée</div><div class="slots">${PSLOTS.slice(0,-2).map(s=>`<button class="slot ${B.slot===s?"on":""}" data-s="${s}">${fmtH(s)}</button>`).join("")}</div>${B.slot?`<div class="m-l">Heure de départ</div><div class="slots">${PSLOTS.filter(s=>PORD(s)>=PORD(B.slot)+60).map(s=>`<button class="slot ${B.end===s?"on":""}" data-e="${s}">${fmtH(s)}</button>`).join("")}</div>`:""}`:`<div class="m-l">À quelle heure ?</div><div class="slots">${slots(B.day).map(s=>`<button class="slot ${B.slot===s?"on":""}" data-s="${s}">${fmtH(s)}</button>`).join("")}</div>`):`<p class="hint" style="margin-top:12px">${B.type==="privat"?"La privatisation est possible tous les jours, sauf le lundi.":"Fermé le lundi · le dimanche jusqu'à 18h"}</p>`}
-  <div class="m-l">Combien ?</div><div class="people"><button data-pp="-1">−</button><b>${B.ppl}</b><button data-pp="1">+</button><span class="hint">${B.type==="privat"?"10 à 50 personnes":"2 à 12 personnes"}</span></div>
+  <div class="m-l">Combien ?</div><div class="people"><button data-pp="-1">−</button><b>${B.ppl}</b><button data-pp="1">+</button><span class="hint">${B.type==="privat"?"10 à 50 personnes":B.type==="table"?"1 à 12 personnes":"2 à 12 personnes"}</span></div>
   <div class="m-act"><span></span><button class="btn solid" id="nx" ${B.day&&B.slot&&(B.type!=="privat"||B.end)?"":"disabled"}>Continuer</button></div>`;
-  $$(".type").forEach(b=>b.onclick=()=>{B.type=b.dataset.t;B.slot=null;B.end=null;if(B.type==="privat"&&B.ppl<10)B.ppl=20;if(B.type!=="privat"&&B.ppl>12)B.ppl=2;if(B.type!=="privat"&&B.day&&!(HOURS[B.day.getDay()]&&slots(B.day).length))B.day=null;renderB()});
+  $$(".type").forEach(b=>b.onclick=()=>{B.type=b.dataset.t;B.slot=null;B.end=null;if(B.type==="privat"&&B.ppl<10)B.ppl=20;if(B.type!=="privat"&&B.ppl>12)B.ppl=2;if(B.type==="degust"&&B.ppl<2)B.ppl=2;if(B.type!=="degust")B.ev="";if(B.type!=="privat"&&B.day&&!(HOURS[B.day.getDay()]&&slots(B.day).length))B.day=null;renderB()});
   $$(".day").forEach(b=>b.onclick=()=>{B.day=ds[+b.dataset.d];B.slot=null;B.end=null;renderB()});
   $$(".slot[data-s]").forEach(b=>b.onclick=()=>{B.slot=b.dataset.s;if(B.end&&PORD(B.end)<PORD(B.slot)+60)B.end=null;renderB()});
   $$(".slot[data-e]").forEach(b=>b.onclick=()=>{B.end=b.dataset.e;renderB()});

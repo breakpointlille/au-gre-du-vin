@@ -782,6 +782,33 @@ footer .bot{display:flex;justify-content:space-between;padding-top:30px;font-siz
  .hs-ph:after{background:linear-gradient(180deg,#0c0504,rgba(12,5,4,0) 14%)}
  .hs-art p{font-size:17px;text-align:left;text-wrap:pretty}
 }
+
+/* ---------- Choix de la langue ---------- */
+.lg{position:relative;font-size:11px;font-weight:600;letter-spacing:.14em;flex:none}
+.lg-in{display:flex;align-items:center}
+.lg button{padding:10px 7px;letter-spacing:inherit;opacity:.5;transition:opacity .2s}
+.lg button:hover,.lg button.on{opacity:1}
+.lg button.on{color:var(--brique)}
+.lg-in i{font-style:normal;opacity:.35}
+.lg button:focus-visible{outline:2px solid var(--sapin);outline-offset:1px}
+.hdr .right{gap:20px}
+@media (max-width:760px){
+ .hdr .right{gap:8px}
+ .lg{width:44px;height:40px}
+ .lg-in{position:absolute;top:0;right:0;width:44px;flex-direction:column;align-items:stretch}
+ .lg-in i,.lg:not(.open) button:not(.on){display:none}
+ .lg button{height:40px;padding:0;text-align:center;opacity:1}
+ .lg button.on{order:-1}
+ .lg button.on:after{content:"";display:inline-block;width:5px;height:5px;margin-left:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg)}
+ .lg.open .lg-in{background:var(--papier);box-shadow:0 10px 30px rgba(27,29,28,.18)}
+}
+html:lang(en) .hours li.today span:first-child:after{content:" · today"}
+html:lang(nl) .hours li.today span:first-child:after{content:" · vandaag"}
+@media (min-width:761px) and (max-width:1000px){.bk-l{display:none}}
+@media (max-width:400px){.hdr .right{gap:2px}.hdr.solid .right .bk{padding-left:9px;padding-right:9px;letter-spacing:.08em}.lg{letter-spacing:.06em}.lg,.lg-in{width:38px}}
+@media (max-width:360px){.hdr .brand .logo{display:none}}
+@media (min-width:761px){#nl button{white-space:nowrap}}
+#nl input{min-width:0}
 </style>
 </head>
 <body>
@@ -789,7 +816,7 @@ footer .bot{display:flex;justify-content:space-between;padding-top:30px;font-siz
 <header class="hdr" id="hdr">
   <div class="left"><button class="menu-b" id="openMenu"><i></i><span data-t="1">Menu</span></button><a href="#/" class="brand"><span class="logo"></span><b data-t="2">Au Gré du Vin</b></a></div>
   <nav class="nav mid"><a href="#/deguster" data-nav="deguster" data-t="4">Restauration</a><i data-t="5">/</i><a href="#/degustation" data-nav="degustation" class="c1" data-t="6">Dégustation</a><a href="#/cave" data-nav="cave" data-t="3">La cave</a><a href="#/agenda" data-nav="agenda" data-t="7">Agenda</a><a href="#/privatiser" data-nav="privatiser" class="c1" data-t="8">Privatiser</a><a href="#/infos" data-nav="infos" data-t="9">Nous trouver</a></nav>
-  <div class="right"><a href="#" class="bk" data-book="degust" data-t="10">Réserver<span class="bk-l"> une dégustation</span></a></div>
+  <div class="right"><div class="lg" role="group" aria-label="Français, English, Nederlands"><div class="lg-in"><button type="button" class="on" data-lg="fr" lang="fr" title="Français">FR</button><i>/</i><button type="button" data-lg="en" lang="en" title="English">EN</button><i>/</i><button type="button" data-lg="nl" lang="nl" title="Nederlands">NL</button></div></div><a href="#" class="bk" data-book="degust" data-t="10">Réserver<span class="bk-l"> une dégustation</span></a></div>
 </header>
 
 <div class="ov" id="ov">
@@ -1187,7 +1214,7 @@ footer .bot{display:flex;justify-content:space-between;padding-top:30px;font-siz
       <div class="fl-logo"><span class="logo"></span><b data-t="213">Au Gré<br>du Vin</b></div>
       <div><h6 data-t="214">Visiter</h6><ul><li data-t="215">20 rue au Péterinck</li><li data-t="216">59800 Lille</li><li data-t="217">02 30 99 87 22</li></ul></div>
       <div><h6 data-t="218">Explorer</h6><ul><li><a href="#/deguster" data-t="220">Restauration</a></li><li><a href="#/degustation" data-t="221">Dégustation</a></li><li><a href="#/cave" data-t="219">La cave</a></li><li><a href="#/agenda" data-t="222">Agenda</a></li><li><a href="#/privatiser" data-t="223">Privatiser</a></li><li><a href="#/infos" data-t="224">Nous trouver</a></li></ul></div>
-      <div id="nl"><h6 style="margin-bottom:16px" data-t="225">La lettre de la cave</h6><form onsubmit="event.preventDefault();sendForm('lettre',{email:this.querySelector('input').value});this.innerHTML='&lt;p&gt;Merci, à bientôt !&lt;/p&gt;'"><input type="email" placeholder="Ton e-mail" required=""><button data-t="226">S'inscrire →</button></form></div>
+      <div id="nl"><h6 style="margin-bottom:16px" data-t="225">La lettre de la cave</h6><form onsubmit="event.preventDefault();sendForm('lettre',{email:this.querySelector('input').value});this.innerHTML='&lt;p&gt;Merci, à bientôt !&lt;/p&gt;';trad(this)"><input type="email" placeholder="Ton e-mail" required=""><button data-t="226">S'inscrire →</button></form></div>
     </div>
     <div class="giant" data-t="227">Au Gré du Vin</div>
     <div class="bot"><span data-t="228">© Au Gré du Vin · L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</span><span data-t="229">Mentions légales · Instagram</span></div>
@@ -1203,6 +1230,1240 @@ footer .bot{display:flex;justify-content:space-between;padding-top:30px;font-siz
   <div class="m-body" id="mB"></div>
 </aside>
 
+<script type="text/plain" id="langues">
+fr: Menu
+en: Menu
+nl: Menu
+
+fr: Restauration
+en: Food
+nl: Eten
+
+fr: Dégustation
+en: Tasting
+nl: Proeverij
+
+fr: La cave
+en: The cellar
+nl: De kelder
+
+fr: Agenda
+en: Events
+nl: Agenda
+
+fr: Privatiser
+en: Private hire
+nl: Afhuren
+
+fr: Nous trouver
+en: Find us
+nl: Zo vind je ons
+
+fr: Réserver
+en: Book
+nl: Reserveer
+
+fr: une dégustation
+en: a tasting
+nl: een proeverij
+
+fr: Fermer
+en: Close
+nl: Sluiten
+
+fr: Accueil
+en: Home
+nl: Home
+
+fr: Réserver une dégustation
+en: Book a tasting
+nl: Reserveer een proeverij
+
+fr: Cave à vins · Dégustation · Vieux-Lille · Cave à vins · Dégustation · Vieux-Lille ·
+en: Wine cellar · Tastings · Vieux-Lille · Wine cellar · Tastings · Vieux-Lille ·
+nl: Wijnkelder · Proeverij · Vieux-Lille · Wijnkelder · Proeverij · Vieux-Lille ·
+
+fr: Cave à vins et dégustation
+en: Wine cellar and tastings
+nl: Wijnkelder en proeverijen
+
+fr: Ouvert · jusqu'à {h}
+en: Open · until {h}
+nl: Open · tot {h}
+
+fr: Fermé · ouvre à {h}
+en: Closed · opens at {h}
+nl: Gesloten · open om {h}
+
+fr: Fermé
+en: Closed
+nl: Gesloten
+
+fr: ouvre {j} à {h}
+en: opens {j} at {h}
+nl: open {j} om {h}
+
+fr: réouverture {j} à {h}
+en: reopens {j} at {h}
+nl: weer open {j} om {h}
+
+fr: demain
+en: tomorrow
+nl: morgen
+
+fr: le {d}
+en: on {d}
+nl: op {d}
+
+fr: du {a} au {b}
+en: from {a} to {b}
+nl: van {a} tot {b}
+
+fr: Fermé exceptionnellement
+en: Exceptionally closed
+nl: Uitzonderlijk gesloten
+
+fr: Fermeture exceptionnelle
+en: Exceptional closure
+nl: Uitzonderlijke sluiting
+
+fr: Lundi
+en: Monday
+nl: Maandag
+
+fr: Mardi
+en: Tuesday
+nl: Dinsdag
+
+fr: Mercredi
+en: Wednesday
+nl: Woensdag
+
+fr: Jeudi
+en: Thursday
+nl: Donderdag
+
+fr: Vendredi
+en: Friday
+nl: Vrijdag
+
+fr: Samedi
+en: Saturday
+nl: Zaterdag
+
+fr: Dimanche
+en: Sunday
+nl: Zondag
+
+fr: une cave,
+en: a cellar,
+nl: een kelder,
+
+fr: une table,
+en: a table,
+nl: een tafel,
+
+fr: un quartier.
+en: a neighbourhood.
+nl: een wijk.
+
+fr: Des vins d'artisans choisis un par un, à emporter ou à boire sur place, au cœur du Vieux-Lille.
+en: Artisan wines chosen one by one, to take away or enjoy here, in the heart of Vieux-Lille, the old town.
+nl: Ambachtelijke wijnen, één voor één gekozen, om mee te nemen of hier te drinken, in het hart van Vieux-Lille, de oude stad.
+
+fr: Explorer la cave
+en: Explore the cellar
+nl: Ontdek de kelder
+
+fr: <b>4,8 ★</b>330 avis Google
+en: <b>4.8 ★</b>330 Google reviews
+nl: <b>4,8 ★</b>330 Google-reviews
+
+fr: <b>140</b>références
+en: <b>140</b>wines
+nl: <b>140</b>wijnen
+
+fr: <b>Mar → Dim</b>dès 11h le samedi
+en: <b>Tue → Sun</b>from 11 am on Saturdays
+nl: <b>Di → Zo</b>zaterdag vanaf 11:00
+
+fr: Défiler
+en: Scroll
+nl: Scrol
+
+fr: Au comptoir, le patron sert du vin à deux clientes
+en: At the counter, the owner pours wine for two customers
+nl: Aan de toog schenkt de eigenaar wijn in voor twee klanten
+
+fr: Depuis 1998 · 20 rue au Péterinck
+en: Since 1998 · 20 rue au Péterinck
+nl: Sinds 1998 · 20 rue au Péterinck
+
+fr: <em>Depuis 1998</em>, au cœur du Vieux-Lille, une cave de sommelier et une table de passionnés, réunies par le plaisir de recevoir.
+en: <em>Since 1998</em>, in the heart of Vieux-Lille, a sommelier’s cellar and a table for wine lovers, brought together by the pleasure of welcoming guests.
+nl: <em>Sinds 1998</em>, in het hart van Vieux-Lille: de kelder van een sommelier en een tafel voor liefhebbers, samengebracht door het plezier van gasten ontvangen.
+
+fr: Notre histoire
+en: Our story
+nl: Ons verhaal
+
+fr: Note Google
+en: Google rating
+nl: Google-score
+
+fr: Avis
+en: Reviews
+nl: Reviews
+
+fr: Places assises
+en: Seats
+nl: Zitplaatsen
+
+fr: La sélection
+en: The selection
+nl: De selectie
+
+fr: Par couleur
+en: By colour
+nl: Op kleur
+
+fr: Précédent
+en: Previous
+nl: Vorige
+
+fr: Suivant
+en: Next
+nl: Volgende
+
+fr: Rouge
+en: Red
+nl: Rood
+
+fr: Grenache, Carignan, Syrah : le Sud dans le verre, du fruit et de la garrigue.
+en: Grenache, Carignan, Syrah: the South of France in a glass, full of fruit and wild herbs.
+nl: Grenache, Carignan, Syrah: het zuiden van Frankrijk in je glas, met fruit en wilde kruiden.
+
+fr: Voir la sélection
+en: See the selection
+nl: Bekijk de selectie
+
+fr: Blanc
+en: White
+nl: Wit
+
+fr: Picpoul, Chenin, Muscat sec : des blancs vifs, salins, qui ouvrent l'appétit.
+en: Picpoul, Chenin, dry Muscat: lively, saline whites that whet the appetite.
+nl: Picpoul, Chenin, droge Muscat: levendige, ziltige witte wijnen die de eetlust opwekken.
+
+fr: Orange
+en: Orange
+nl: Oranje
+
+fr: Des raisins blancs macérés comme un rouge. Abricot, thé, et beaucoup de caractère.
+en: White grapes macerated like a red. Apricot, tea and plenty of character.
+nl: Witte druiven, geweekt op hun schil zoals bij rode wijn. Abrikoos, thee en veel karakter.
+
+fr: Rosé
+en: Rosé
+nl: Rosé
+
+fr: Cinsault et Grenache en rosé : fraise, pamplemousse, et la terrasse au soleil.
+en: Cinsault and Grenache as a rosé: strawberry, grapefruit and a sunny terrace.
+nl: Cinsault en Grenache als rosé: aardbei, pompelmoes en een zonnig terras.
+
+fr: Bulles
+en: Sparkling
+nl: Bubbels
+
+fr: Pét-nat, méthode ancestrale, crémant : des bulles joyeuses et sans chichis.
+en: Pét-nat, méthode ancestrale, crémant: joyful bubbles, no fuss.
+nl: Pét-nat, méthode ancestrale, crémant: vrolijke bubbels, zonder poespas.
+
+fr: La vigne
+en: The vine
+nl: De wijngaard
+
+fr: Des vignerons<br>qu'on connaît
+en: Winemakers<br>we know
+nl: Wijnmakers<br>die we kennen
+
+fr: Chaque vigneron a <em>sa patte</em>, chaque flacon raconte <em>une histoire</em>, l'équipe d'Au Gré du Vin est là pour vous la raconter.
+en: Every winemaker has <em>a signature</em>, every bottle tells <em>a story</em>, and the team at Au Gré du Vin is here to share it with you.
+nl: Elke wijnmaker heeft <em>een eigen stijl</em>, elke fles vertelt <em>een verhaal</em>, en het team van Au Gré du Vin vertelt het je graag.
+
+fr: La vendange
+en: The harvest
+nl: De oogst
+
+fr: Des raisins<br>cueillis à la main
+en: Grapes<br>picked by hand
+nl: Druiven<br>met de hand geplukt
+
+fr: Au Gré du Vin travaille dans un esprit, d'avoir une sélection de vins <em>bio, biodynamiques et nature</em> pour majorité.
+en: At Au Gré du Vin, we aim for a selection made up mostly of <em>organic, biodynamic and natural</em> wines.
+nl: Bij Au Gré du Vin streven we naar een selectie van vooral <em>biologische, biodynamische en natuurlijke</em> wijnen.
+
+fr: Chaque bouteille<br>goûtée avant
+en: Every bottle<br>tasted first
+nl: Elke fles<br>vooraf geproefd
+
+fr: Des vins d'artisans de <em>différents terroirs</em>, de <em>différents styles</em>, choisis et goûtés pour mieux vous conseiller.
+en: Artisan wines from <em>different terroirs</em>, in <em>different styles</em>, chosen and tasted so we can advise you better.
+nl: Ambachtelijke wijnen van <em>verschillende terroirs</em>, in <em>verschillende stijlen</em>, gekozen en geproefd om je beter te kunnen adviseren.
+
+fr: Le verre
+en: The glass
+nl: Het glas
+
+fr: Et enfin,<br>chez toi ou ici
+en: And finally,<br>at home or here
+nl: En dan,<br>thuis of hier
+
+fr: À emporter, ou à boire sur place <em>au verre ou à la bouteille</em>, avec une planche à partager. Le droit de bouchon est 15 €.
+en: To take away, or to enjoy here <em>by the glass or by the bottle</em>, with a board to share. Corkage is €15.
+nl: Om mee te nemen, of om hier te drinken <em>per glas of per fles</em>, met een plank om te delen. Het kurkengeld is €&nbsp;15.
+
+fr: Au Gré du Vin, c'est aussi
+en: Au Gré du Vin is also
+nl: Au Gré du Vin is ook
+
+fr: Deux façons<br>de venir
+en: Two ways<br>to visit
+nl: Twee manieren<br>om te komen
+
+fr: Trois façons<br>de venir
+en: Three ways<br>to visit
+nl: Drie manieren<br>om te komen
+
+fr: Quatre façons<br>de venir
+en: Four ways<br>to visit
+nl: Vier manieren<br>om te komen
+
+fr: Sur place
+en: Dine in
+nl: Ter plaatse
+
+fr: Un grand verre, une assiette de saison.
+en: A great glass, a seasonal plate.
+nl: Een mooi glas, een bord van het seizoen.
+
+fr: Découvrir
+en: Discover
+nl: Ontdekken
+
+fr: De 2 à 12 : 3, 4 ou 5 verres et une planche mixte.
+en: For 2 to 12: 3, 4 or 5 glasses and a mixed board.
+nl: Van 2 tot 12: 3, 4 of 5 glazen en een gemengde plank.
+
+fr: Dégustations et soirées avec les vignerons.
+en: Tastings and evenings with the winemakers.
+nl: Proeverijen en avonden met de wijnmakers.
+
+fr: Voir les dates
+en: See the dates
+nl: Bekijk de data
+
+fr: La cave pour vous, jusqu'à 50 personnes.
+en: The cellar all to yourselves, for up to 50 people.
+nl: De kelder helemaal voor jullie, tot 50 personen.
+
+fr: Organiser
+en: Plan yours
+nl: Organiseren
+
+fr: À deux pas de la cathédrale de la Treille
+en: A stone’s throw from Notre-Dame de la Treille cathedral
+nl: Op een steenworp van de kathedraal Notre-Dame de la Treille
+
+fr: Voir le plan
+en: See the map
+nl: Bekijk het plan
+
+fr: Au Gré du Vin, une histoire de passion <em>depuis 1998</em>
+en: Au Gré du Vin, a story of passion <em>since 1998</em>
+nl: Au Gré du Vin, een verhaal van passie <em>sinds 1998</em>
+
+fr: Au cœur du Vieux-Lille, à quelques pas de la place aux Oignons, une adresse où le vin se découvre, se transmet et se partage depuis près de trente ans.
+en: In the heart of Vieux-Lille, a few steps from Place aux Oignons, a place where wine has been discovered, passed on and shared for nearly thirty years.
+nl: In het hart van Vieux-Lille, op een paar stappen van de Place aux Oignons: een adres waar wijn al bijna dertig jaar wordt ontdekt, doorgegeven en gedeeld.
+
+fr: Simon Peru goûte un verre de vin blanc
+en: Simon Peru tasting a glass of white wine
+nl: Simon Peru proeft een glas witte wijn
+
+fr: Une cave historique, née d’une conviction
+en: A historic cellar, born of a conviction
+nl: Een historische kelder, geboren uit een overtuiging
+
+fr: En 1998, Paul et Patricia Sirvent, sommeliers de formation et anciens restaurateurs à Toulouse, posent leurs valises à Lille avec une ambition audacieuse&nbsp;: faire découvrir les grands terroirs du Languedoc, du Roussillon et du Sud-Ouest, à une époque où ces vignobles étaient encore trop souvent méconnus.
+en: In 1998, Paul and Patricia Sirvent, trained sommeliers and former restaurateurs in Toulouse, settled in Lille with a bold ambition: to introduce people to the great terroirs of Languedoc, Roussillon and the South-West, at a time when these vineyards were still too often overlooked.
+nl: In 1998 strijken Paul en Patricia Sirvent, opgeleid als sommelier en voormalige restauranthouders in Toulouse, neer in Lille met een gedurfde ambitie: de grote terroirs van de Languedoc, de Roussillon en het zuidwesten laten ontdekken, in een tijd waarin deze wijngebieden nog te vaak onbekend waren.
+
+fr: Au fil des années, leur passion, leurs rencontres avec les vignerons et leur exigence dans la sélection des vins font du Gré du Vin une adresse incontournable pour les amateurs lillois. En 2021, Séréna Tisserand reprend le flambeau et perpétue cette identité, profondément attachée aux vins d’artisans et à la convivialité.
+en: Over the years, their passion, their encounters with winemakers and their high standards in choosing wines made Le Gré du Vin a must for Lille’s wine lovers. In 2021, Séréna Tisserand took up the torch and carried on this identity, deeply attached to artisan wines and conviviality.
+nl: Door de jaren heen maken hun passie, hun ontmoetingen met wijnmakers en hun strenge selectie van Le Gré du Vin een vaste waarde voor de wijnliefhebbers van Lille. In 2021 neemt Séréna Tisserand de fakkel over en zet deze identiteit voort, met een diepe liefde voor ambachtelijke wijnen en gezelligheid.
+
+fr: 2026, un nouveau chapitre avec <em>Simon Peru</em>
+en: 2026, a new chapter with <em>Simon Peru</em>
+nl: 2026, een nieuw hoofdstuk met <em>Simon Peru</em>
+
+fr: Au printemps 2026, Simon Peru, chef sommelier récompensé par le trophée <b>Sommelier des Hauts-de-France de Gault&Millau</b> en 2022, reprend cette maison de caractère.
+en: In spring 2026, Simon Peru, a head sommelier who won <b>Gault&Millau’s Sommelier of the Hauts-de-France</b> trophy in 2022, took over this house full of character.
+nl: In het voorjaar van 2026 neemt Simon Peru, chef-sommelier en in 2022 bekroond met de trofee <b>Sommelier van Hauts-de-France van Gault&Millau</b>, dit huis met karakter over.
+
+fr: Fort de son expérience dans la gastronomie, notamment à <b>La Villa Lorraine</b> à Bruxelles, au <b>Rouge Barre</b> et aux <b>Deux JaJa</b> à Lille, et animé par sa passion pour la transmission, il donne un nouvel élan au lieu tout en préservant son âme historique.
+en: Drawing on his experience in fine dining, notably at <b>La Villa Lorraine</b> in Brussels and at <b>Rouge Barre</b> and <b>Deux JaJa</b> in Lille, and driven by his passion for sharing what he knows, he is giving the place new momentum while preserving its historic soul.
+nl: Met zijn ervaring in de gastronomie, onder meer bij <b>La Villa Lorraine</b> in Brussel en bij <b>Rouge Barre</b> en <b>Deux JaJa</b> in Lille, en gedreven door zijn passie om kennis door te geven, geeft hij de zaak een nieuw elan met behoud van haar historische ziel.
+
+fr: Sa volonté&nbsp;: rendre le monde du vin accessible à tous, sans jamais renoncer à l’excellence.
+en: His aim: to make the world of wine accessible to everyone, without ever compromising on excellence.
+nl: Zijn streven: de wereld van de wijn toegankelijk maken voor iedereen, zonder ooit in te boeten aan kwaliteit.
+
+fr: Des vins de caractère et des signatures d’exception
+en: Wines with character and exceptional names
+nl: Wijnen met karakter en uitzonderlijke namen
+
+fr: Fidèle à ses racines méridionales, la cave s’ouvre aujourd’hui à la richesse de l’ensemble des vignobles français et étrangers. Les découvertes de jeunes vignerons côtoient les grandes signatures, parmi lesquelles Jacques Selosse, L’Anglore, Léon Barral, Mas Jullien, Gauby ou encore La Grange des Pères, au gré des allocations et des arrivages.
+en: True to its southern roots, the cellar now embraces the richness of vineyards across France and beyond. Discoveries from young winemakers sit alongside great names such as Jacques Selosse, L’Anglore, Léon Barral, Mas Jullien, Gauby and La Grange des Pères, as allocations and deliveries come in.
+nl: Trouw aan haar zuidelijke wortels opent de kelder zich vandaag voor de rijkdom van alle Franse en buitenlandse wijngebieden. Ontdekkingen van jonge wijnmakers staan er naast grote namen als Jacques Selosse, L’Anglore, Léon Barral, Mas Jullien, Gauby en La Grange des Pères, naargelang de toewijzingen en leveringen.
+
+fr: Chaque bouteille est sélectionnée pour son identité, son terroir et l’histoire de celles et ceux qui la façonnent.
+en: Every bottle is chosen for its identity, its terroir and the story of the people who make it.
+nl: Elke fles wordt gekozen om haar identiteit, haar terroir en het verhaal van de mensen die haar maken.
+
+fr: Bien plus qu’une cave, un véritable lieu de vie
+en: Much more than a cellar, a place full of life
+nl: Veel meer dan een kelder, een plek vol leven
+
+fr: Dans un cadre chaleureux et authentique, entre briques anciennes, belles bouteilles et cour intérieure, le Gré du Vin vous accueille pour découvrir un vin au verre, choisir une bouteille à emporter, partager des assiettes gourmandes de saison ou vivre une dégustation guidée par un sommelier.
+en: In a warm, authentic setting of old brick, fine bottles and an inner courtyard, Le Gré du Vin welcomes you to discover a wine by the glass, choose a bottle to take home, share delicious seasonal plates or enjoy a tasting guided by a sommelier.
+nl: In een warm en authentiek kader, tussen oude bakstenen, mooie flessen en een binnenplaats, ontvangt Le Gré du Vin je om een wijn per glas te ontdekken, een fles uit te kiezen om mee te nemen, lekkere seizoensgerechten te delen of een proeverij onder leiding van een sommelier te beleven.
+
+fr: Ateliers d’œnologie, événements privés, soirées entre amis ou rencontres professionnelles&nbsp;: chaque occasion devient une invitation à découvrir notre univers.
+en: Wine workshops, private events, evenings with friends or business gatherings: every occasion becomes an invitation to discover our world.
+nl: Wijnworkshops, privéfeesten, avonden met vrienden of zakelijke bijeenkomsten: elke gelegenheid wordt een uitnodiging om onze wereld te ontdekken.
+
+fr: Reconnu au fil des années par Gault&Millau, Le Petit Futé, Le Chti et Lille Addict, le Gré du Vin cultive une même ambition depuis 1998&nbsp;: faire du vin un moment de découverte, d’émotion et de partage.
+en: Recognised over the years by Gault&Millau, Le Petit Futé, Le Chti and Lille Addict, Le Gré du Vin has pursued the same ambition since 1998: to make wine a moment of discovery, emotion and sharing.
+nl: Le Gré du Vin, door de jaren heen erkend door Gault&Millau, Le Petit Futé, Le Chti en Lille Addict, koestert sinds 1998 dezelfde ambitie: van wijn een moment maken van ontdekking, emotie en samenzijn.
+
+fr: De la passion des vignerons au plaisir de votre table, bienvenue Au Gré du Vin.
+en: From the winemakers’ passion to the pleasure of your table, welcome to Au Gré du Vin.
+nl: Van de passie van de wijnmakers tot het plezier aan jouw tafel: welkom bij Au Gré du Vin.
+
+fr: À emporter ou à boire sur place
+en: To take away or enjoy here
+nl: Om mee te nemen of hier te drinken
+
+fr: Des vins d'artisans de différents terroirs, de différents styles, choisis et goûtés pour mieux vous conseiller.
+en: Artisan wines from different terroirs, in different styles, chosen and tasted so we can advise you better.
+nl: Ambachtelijke wijnen van verschillende terroirs, in verschillende stijlen, gekozen en geproefd om je beter te kunnen adviseren.
+
+fr: Une caisse de bouteilles de vins d'artisans
+en: A case of artisan wines
+nl: Een kist ambachtelijke wijnen
+
+fr: Les 5 incontournables du Gré du Vin
+en: Le Gré du Vin’s 5 must-haves
+nl: De 5 toppers van Le Gré du Vin
+
+fr: Nos coups de cœur du moment. Une sélection courte et personnelle, qui évolue au fil des découvertes et des arrivages.
+en: Our current favourites. A short, personal selection that changes with our discoveries and deliveries.
+nl: Onze favorieten van dit moment. Een korte, persoonlijke selectie die verandert met onze ontdekkingen en leveringen.
+
+fr: Nos allocations exceptionnelles
+en: Our exceptional allocations
+nl: Onze uitzonderlijke allocaties
+
+fr: Nous avons également le privilège de proposer une sélection de vins issus de domaines emblématiques et de vignerons d’exception.
+en: We are also privileged to offer a selection of wines from iconic estates and exceptional winemakers.
+nl: We hebben ook het voorrecht een selectie wijnen aan te bieden van iconische domeinen en uitzonderlijke wijnmakers.
+
+fr: Contactez-nous ou venez découvrir nos allocations directement à la cave, selon les disponibilités.
+en: Contact us, or come and discover our allocations at the cellar, subject to availability.
+nl: Neem contact met ons op of kom onze allocaties ontdekken in de kelder, afhankelijk van de beschikbaarheid.
+
+fr: Appeler le 02 30 99 87 22
+en: Call +33 2 30 99 87 22
+nl: Bel +33 2 30 99 87 22
+
+fr: Venir à la cave
+en: Visit the cellar
+nl: Kom langs
+
+fr: Les casiers de bouteilles, dans la cave
+en: The bottle racks in the cellar
+nl: De flessenrekken in de kelder
+
+fr: Le reste se découvre sur place
+en: Come and discover the rest
+nl: De rest ontdek je ter plaatse
+
+fr: Nous ne montrons ici que quelques bouteilles. Pour toutes les autres, poussez la porte : dites-nous ce que vous aimez, nous vous conseillons au comptoir.
+en: We only show a few bottles here. For all the others, step inside: tell us what you like and we’ll advise you at the counter.
+nl: We tonen hier maar een paar flessen. Kom voor alle andere gerust binnen: vertel ons wat je lekker vindt en we adviseren je aan de toog.
+
+fr: 20 rue au Péterinck, 59800 Lille<br>02 30 99 87 22
+en: 20 rue au Péterinck, 59800 Lille, France<br>+33 2 30 99 87 22
+nl: 20 rue au Péterinck, 59800 Lille, Frankrijk<br>+33 2 30 99 87 22
+
+fr: Horaires
+en: Opening hours
+nl: Openingsuren
+
+fr: Déguster sur place
+en: Eat and drink here
+nl: Eten en drinken
+
+fr: À la table de la cave
+en: At the cellar’s table
+nl: Aan tafel in de kelder
+
+fr: Déguster<br>sur place
+en: Eat & drink<br>here
+nl: Eten &<br>drinken
+
+fr: Divers plats proposés chaque mois par notre cheffe Lou ann.
+en: A range of dishes every month from our chef Lou ann.
+nl: Elke maand verschillende gerechten van onze chef Lou ann.
+
+fr: En cuisine, la cheffe sourit en dressant une assiette
+en: In the kitchen, the chef smiles while plating a dish
+nl: In de keuken lacht de chef terwijl ze een bord dresseert
+
+fr: La cheffe dresse une assiette, en noir et blanc
+en: The chef plating a dish, in black and white
+nl: De chef dresseert een bord, in zwart-wit
+
+fr: Carte de décembre 2026 ·
+en: December 2026 menu ·
+nl: Kaart van december 2026 ·
+
+fr: 14h – 21h30
+en: 2 pm – 9:30 pm
+nl: 14:00 – 21:30
+
+fr: La carte
+en: The menu
+nl: De kaart
+
+fr: Houmous
+en: Hummus
+nl: Hummus
+
+fr: Pain d'épices, suprêmes de clémentine, zestes d'orange & granola de fruits secs.
+en: Gingerbread, clementine segments, orange zest & dried fruit and nut granola.
+nl: Peperkoek, partjes clementine, sinaasappelzeste & granola van noten en gedroogd fruit.
+
+fr: Escargots de Bourgogne
+en: Burgundy snails
+nl: Bourgondische slakken
+
+fr: Champignons forestiers à l'ail, crème de miso blanc & thym citron.
+en: Wild mushrooms with garlic, white miso cream & lemon thyme.
+nl: Bospaddenstoelen met look, crème van witte miso & citroentijm.
+
+fr: Raviole brûlée
+en: Seared raviolo
+nl: Gebrande raviolo
+
+fr: Patate douce, ricotta, laquage aigre-doux, pak choï rôti & crispy chili oil.
+en: Sweet potato, ricotta, sweet-and-sour glaze, roasted pak choi & crispy chilli oil.
+nl: Zoete aardappel, ricotta, zoetzure glazuur, geroosterde paksoi & krokante chiliolie.
+
+fr: Truite d'Artois
+en: Artois trout
+nl: Forel uit Artesië
+
+fr: Gravlax à la cassonade, crème de raifort, jus de yuzu & sésame.
+en: Brown sugar gravlax, horseradish cream, yuzu juice & sesame.
+nl: Gravlax met bruine suiker, mierikswortelcrème, yuzusap & sesam.
+
+fr: Boudin noir
+en: Black pudding
+nl: Bloedworst
+
+fr: Façon Wellington ; champignons, épinards, pâte feuilletée & jus d'herbes vives.
+en: Wellington style: mushrooms, spinach, puff pastry & fresh herb jus.
+nl: Op z’n Wellingtons: champignons, spinazie, bladerdeeg & jus van verse kruiden.
+
+fr: Œufs mayo
+en: Eggs mayonnaise
+nl: Eieren met mayonaise
+
+fr: Cuisson mollet, mayonnaise au gochujang, noix & poireau brûlé.
+en: Soft-boiled, gochujang mayonnaise, walnuts & charred leek.
+nl: Zachtgekookt, gochujangmayonaise, walnoten & gebrande prei.
+
+fr: Huîtres x 4/6/8
+en: Oysters x 4/6/8
+nl: Oesters x 4/6/8
+
+fr: Poivre, vinaigre de riz & persil.
+en: Pepper, rice vinegar & parsley.
+nl: Peper, rijstazijn & peterselie.
+
+fr: Planche mixte
+en: Mixed board
+nl: Gemengde plank
+
+fr: Selon l'arrivage !
+en: Depending on what’s in!
+nl: Afhankelijk van de aanvoer!
+
+fr: Pas besoin de réserver pour boire un verre ou manger : passe nous voir.
+en: No need to book for a drink or a bite: just drop by.
+nl: Reserveren hoeft niet om iets te drinken of te eten: kom gewoon langs.
+
+fr: Dans l'assiette
+en: On the plate
+nl: Op je bord
+
+fr: Une table de plats à partager autour d'une bouteille de Guiberteau
+en: A table of dishes to share around a bottle of Guiberteau
+nl: Een tafel met gerechten om te delen rond een fles Guiberteau
+
+fr: Une table de plats avec un verre de vin blanc
+en: A table of dishes with a glass of white wine
+nl: Een tafel met gerechten en een glas witte wijn
+
+fr: Houmous, granola et clémentine, avec un verre de vin blanc
+en: Hummus, granola and clementine, with a glass of white wine
+nl: Hummus, granola en clementine, met een glas witte wijn
+
+fr: Raviole brûlée dans une assiette creuse
+en: Seared raviolo in a deep plate
+nl: Gebrande raviolo in een diep bord
+
+fr: Des huîtres sur un lit d'algues
+en: Oysters on a bed of seaweed
+nl: Oesters op een bedje van zeewier
+
+fr: Huîtres
+en: Oysters
+nl: Oesters
+
+fr: Un bol garni, des cacahuètes et du granola, vus de dessus
+en: A filled bowl, peanuts and granola, seen from above
+nl: Een gevulde kom, pinda’s en granola, van bovenaf gezien
+
+fr: Granola, fruits secs et suprêmes de clémentine, en gros plan
+en: Granola, dried fruit, nuts and clementine segments, close up
+nl: Granola, noten, gedroogd fruit en partjes clementine, van dichtbij
+
+fr: Couteaux de mer en tartare, crème aux herbes
+en: Razor clam tartare with herb cream
+nl: Tartaar van scheermessen met kruidencrème
+
+fr: Couteaux, aneth et fleurs
+en: Razor clams, dill and flowers
+nl: Scheermessen, dille en bloemen
+
+fr: Dressage des assiettes de maïs grillé
+en: Plating the grilled corn
+nl: Borden met gegrilde maïs worden gedresseerd
+
+fr: Le dressage, en cuisine
+en: Plating up in the kitchen
+nl: Dresseren in de keuken
+
+fr: Comment ça marche
+en: How it works
+nl: Hoe het werkt
+
+fr: Trois façons<br>de déguster
+en: Three ways<br>to enjoy
+nl: Drie manieren<br>om te genieten
+
+fr: Au verre
+en: By the glass
+nl: Per glas
+
+fr: Entre vingt et trente références ouvertes chaque soir, qui changent souvent. Demande ce qui vient d'arriver.
+en: Between twenty and thirty wines open every evening, changing often. Ask what has just come in.
+nl: Elke avond twintig tot dertig open wijnen, die vaak wisselen. Vraag wat er net binnen is.
+
+fr: À la bouteille
+en: By the bottle
+nl: Per fles
+
+fr: N'importe quelle bouteille de la cave, à boire sur place. Droit de bouchon : 15 €.
+en: Any bottle from the cellar, to drink here. Corkage: €15.
+nl: Elke fles uit de kelder, om hier te drinken. Kurkengeld: €&nbsp;15.
+
+fr: À partager
+en: To share
+nl: Om te delen
+
+fr: Des planches de charcuterie et de fromages, un tartare, une crème catalane pour finir.
+en: Charcuterie and cheese boards, a tartare, a crème catalane to finish.
+nl: Planken met charcuterie en kaas, een tartaar en een crème catalane als afsluiter.
+
+fr: Côté cuisine
+en: In the kitchen
+nl: In de keuken
+
+fr: La cheffe tient la carte, le patron débouche une bouteille avec les dents
+en: The chef holds the menu while the owner uncorks a bottle with his teeth
+nl: De chef houdt de kaart vast, de eigenaar ontkurkt een fles met zijn tanden
+
+fr: La cheffe et le patron rient devant le mur de briques, la carte et les bouteilles en main
+en: The chef and the owner laughing by the brick wall, menu and bottles in hand
+nl: De chef en de eigenaar lachen voor de bakstenen muur, met de kaart en flessen in de hand
+
+fr: Dégustations & soirées
+en: Tastings & evenings
+nl: Proeverijen & avonden
+
+fr: Des vignerons invités, des soirées accords et des initiations. Les places partent vite : réserve directement ici.
+en: Guest winemakers, pairing evenings and introductions. Places go fast: book right here.
+nl: Wijnmakers te gast, avonden met wijn en spijs en kennismakingen. De plaatsen gaan snel: reserveer meteen hier.
+
+fr: Prochaines dates
+en: Next dates
+nl: Volgende data
+
+fr: Suivre sur Instagram
+en: Follow on Instagram
+nl: Volg ons op Instagram
+
+fr: Les rendez-vous
+en: What’s on
+nl: De afspraken
+
+fr: Nos formats
+en: Our formats
+nl: Onze formules
+
+fr: Vigneron invité
+en: Guest winemaker
+nl: Wijnmaker te gast
+
+fr: Un vigneron vient présenter son domaine et cinq de ses cuvées. On pose toutes les questions.
+en: A winemaker presents their estate and five of their wines. Ask anything you like.
+nl: Een wijnmaker stelt het domein en vijf cuvées voor. Stel gerust al je vragen.
+
+fr: Accords mets & vins
+en: Food & wine pairing
+nl: Wijn & spijs
+
+fr: Des planches et des vins choisis pour aller ensemble. On comprend vite pourquoi ça marche.
+en: Boards and wines chosen to go together. You soon see why it works.
+nl: Planken en wijnen die bij elkaar passen. Je begrijpt snel waarom het werkt.
+
+fr: Initiations
+en: Introductions
+nl: Kennismakingen
+
+fr: Vins nature, bulles, vins orange : une soirée pour découvrir un style, sans jargon.
+en: Natural wines, bubbles, orange wines: an evening to discover a style, without the jargon.
+nl: Natuurwijn, bubbels, oranje wijn: een avond om een stijl te ontdekken, zonder jargon.
+
+fr: Ne rate aucune date
+en: Never miss a date
+nl: Mis geen enkele datum
+
+fr: La lettre de la cave
+en: The cellar newsletter
+nl: De nieuwsbrief
+
+fr: Tout en direct sur Instagram @augreduvin.
+en: All the latest on Instagram @augreduvin.
+nl: Al het nieuws op Instagram @augreduvin.
+
+fr: S'inscrire
+en: Sign up
+nl: Inschrijven
+
+fr: S'inscrire →
+en: Sign up →
+nl: Inschrijven →
+
+fr: De 2 à 12 personnes
+en: For 2 to 12 people
+nl: Van 2 tot 12 personen
+
+fr: La<br>dégustation
+en: The<br>tasting
+nl: De<br>proeverij
+
+fr: Venez déguster nos vins entre amis, en famille ou entre collègues : plusieurs verres choisis par l'équipe, et une planche mixte à partager.
+en: Come and taste our wines with friends, family or colleagues: several glasses chosen by the team, and a mixed board to share.
+nl: Kom onze wijnen proeven met vrienden, familie of collega’s: verschillende glazen, gekozen door het team, en een gemengde plank om te delen.
+
+fr: 3 · 4 · 5 verres
+en: 3 · 4 · 5 glasses
+nl: 3 · 4 · 5 glazen
+
+fr: Planche mixte pour 4
+en: Mixed board for 4
+nl: Gemengde plank voor 4
+
+fr: Dès 36 € / pers.
+en: From €36 per person
+nl: Vanaf €&nbsp;36 p.p.
+
+fr: Cinq verres de vin et une planche mixte
+en: Five glasses of wine and a mixed board
+nl: Vijf glazen wijn en een gemengde plank
+
+fr: Le geste
+en: The ritual
+nl: Het ritueel
+
+fr: Regarder,
+en: Look,
+nl: Kijken,
+
+fr: sentir,
+en: smell,
+nl: ruiken,
+
+fr: goûter.
+en: taste.
+nl: proeven.
+
+fr: Couleur du vin
+en: Wine colour
+nl: Kleur van de wijn
+
+fr: Dessin au pinceau : le patron goûte un verre de vin
+en: Brush drawing: the owner tasting a glass of wine
+nl: Penseeltekening: de eigenaar proeft een glas wijn
+
+fr: Les formules
+en: The options
+nl: De formules
+
+fr: Choisis<br>ta dégustation
+en: Choose<br>your tasting
+nl: Kies<br>je proeverij
+
+fr: 3 verres
+en: 3 glasses
+nl: 3 glazen
+
+fr: 4 verres
+en: 4 glasses
+nl: 4 glazen
+
+fr: 5 verres
+en: 5 glasses
+nl: 5 glazen
+
+fr: + une planche mixte pour 4
+en: + a mixed board for 4
+nl: + een gemengde plank voor 4
+
+fr: / pers.
+en: / person
+nl: / pers.
+
+fr: Une personne de moins
+en: One person fewer
+nl: Eén persoon minder
+
+fr: Une personne de plus
+en: One person more
+nl: Eén persoon meer
+
+fr: {n} personne
+en: {n} person
+nl: {n} persoon
+
+fr: {n} personnes
+en: {n} people
+nl: {n} personen
+
+fr: {n} planche mixte
+en: {n} mixed board
+nl: {n} gemengde plank
+
+fr: {n} planches mixtes
+en: {n} mixed boards
+nl: {n} gemengde planken
+
+fr: Réserver cette dégustation
+en: Book this tasting
+nl: Reserveer deze proeverij
+
+fr: Anniversaires · afterworks · séminaires
+en: Birthdays · after-work drinks · seminars
+nl: Verjaardagen · afterworks · seminars
+
+fr: La cave<br>est à vous
+en: The cellar<br>is yours
+nl: De kelder<br>is van jullie
+
+fr: Privatisez la cave jusqu'à 50 personnes. Vins choisis avec vous, planches, et toute l'équipe aux petits soins.
+en: Hire the whole cellar for up to 50 people. Wines chosen with you, boards to share, and the whole team looking after you.
+nl: Huur de hele kelder af, tot 50 personen. Wijnen die we samen kiezen, planken, en een team dat jullie in de watten legt.
+
+fr: Demander un devis
+en: Request a quote
+nl: Offerte aanvragen
+
+fr: À votre mesure
+en: To suit you
+nl: Op jullie maat
+
+fr: L'apéro
+en: Pre-dinner drinks
+nl: De borrel
+
+fr: Bulles et blancs, quelques planches pour grignoter.
+en: Bubbles and whites, with a few boards to nibble on.
+nl: Bubbels en witte wijn, met een paar planken om van te snoepen.
+
+fr: Sur devis
+en: Price on request
+nl: Op offerte
+
+fr: La soirée
+en: The evening
+nl: De avond
+
+fr: Trois vins choisis avec vous, planches à partager, la cave rien que pour vous.
+en: Three wines chosen with you, boards to share, the cellar all to yourselves.
+nl: Drie wijnen die we samen kiezen, planken om te delen, de kelder helemaal voor jullie.
+
+fr: Sur mesure
+en: Made to measure
+nl: Op maat
+
+fr: Dégustation commentée, séminaire, anniversaire : on construit le programme ensemble.
+en: Guided tasting, seminar, birthday: we build the programme together.
+nl: Begeleide proeverij, seminar, verjaardag: we stellen het programma samen op.
+
+fr: personnes debout
+en: people standing
+nl: personen staand
+
+fr: personnes assises
+en: people seated
+nl: personen zittend
+
+fr: 48 h
+en: 48 h
+nl: 48 u
+
+fr: pour recevoir une proposition
+en: to receive a proposal
+nl: om een voorstel te krijgen
+
+fr: Comment ça se passe
+en: What happens next
+nl: Hoe het verloopt
+
+fr: En trois étapes
+en: In three steps
+nl: In drie stappen
+
+fr: Vous nous écrivez
+en: You write to us
+nl: Jullie schrijven ons
+
+fr: La date, le nombre de personnes, l'occasion.
+en: The date, the number of people, the occasion.
+nl: De datum, het aantal personen, de gelegenheid.
+
+fr: On vous propose
+en: We make a proposal
+nl: Wij doen een voorstel
+
+fr: Une formule, des vins et un prix, sous 48 h.
+en: A package, wines and a price, within 48 hours.
+nl: Een formule, wijnen en een prijs, binnen 48 uur.
+
+fr: On s'occupe de tout
+en: We take care of everything
+nl: Wij regelen alles
+
+fr: Vous n'avez plus qu'à venir.
+en: All you have to do is turn up.
+nl: Jullie hoeven alleen nog te komen.
+
+fr: Sur la petite place aux Oignons, au bout de la rue au Péterinck, à deux pas de la cathédrale de la Treille.
+en: On the little Place aux Oignons, at the end of Rue au Péterinck, a stone’s throw from Notre-Dame de la Treille cathedral.
+nl: Op de kleine Place aux Oignons, aan het einde van de Rue au Péterinck, op een steenworp van de kathedraal Notre-Dame de la Treille.
+
+fr: Infos pratiques
+en: Practical information
+nl: Praktische info
+
+fr: Horaires & contact
+en: Hours & contact
+nl: Uren & contact
+
+fr: Un verre en terrasse, devant la vitrine Au Gré du Vin
+en: A glass on the terrace, in front of the Au Gré du Vin window
+nl: Een glas op het terras, voor de etalage van Au Gré du Vin
+
+fr: Adresse & contact
+en: Address & contact
+nl: Adres & contact
+
+fr: 20 rue au Péterinck<br>59800 Lille
+en: 20 rue au Péterinck<br>59800 Lille, France
+nl: 20 rue au Péterinck<br>59800 Lille, Frankrijk
+
+fr: 02 30 99 87 22
+en: +33 2 30 99 87 22
+nl: +33 2 30 99 87 22
+
+fr: Itinéraire
+en: Directions
+nl: Route
+
+fr: Comment nous trouver
+en: How to find us
+nl: Hoe je ons vindt
+
+fr: Sur la petite <b>place aux Oignons</b>, au bout de la <b>rue au Péterinck</b>, à deux pas de la cathédrale de la Treille.
+en: On the little <b>Place aux Oignons</b>, at the end of <b>Rue au Péterinck</b>, a stone’s throw from Notre-Dame de la Treille cathedral.
+nl: Op de kleine <b>Place aux Oignons</b>, aan het einde van de <b>Rue au Péterinck</b>, op een steenworp van de kathedraal Notre-Dame de la Treille.
+
+fr: Station V'Lille
+en: V’Lille bike station
+nl: V’Lille-fietsstation
+
+fr: Pour venir à vélo
+en: If you come by bike
+nl: Voor wie met de fiets komt
+
+fr: Cathédrale de la Treille
+en: Treille cathedral
+nl: Kathedraal de la Treille
+
+fr: Le grand repère du quartier
+en: The area’s main landmark
+nl: Hét herkenningspunt van de wijk
+
+fr: Musée de l'Hospice Comtesse
+en: Hospice Comtesse museum
+nl: Museum Hospice Comtesse
+
+fr: Le cœur du Vieux-Lille
+en: The heart of Vieux-Lille
+nl: Het hart van Vieux-Lille
+
+fr: Ses terrasses et ses pavés
+en: Café terraces and cobblestones
+nl: Terrassen en kasseien
+
+fr: Parking Opéra
+en: Opéra car park
+nl: Parking Opéra
+
+fr: Le plus proche en voiture
+en: The nearest if you drive
+nl: De dichtstbijzijnde met de auto
+
+fr: Temps à pied depuis la cave, environ.
+en: Approximate walking times from the cellar.
+nl: Geschatte wandeltijd vanaf de kelder.
+
+fr: Plan du quartier autour d'Au Gré du Vin
+en: Map of the area around Au Gré du Vin
+nl: Plattegrond van de buurt rond Au Gré du Vin
+
+fr: ↘ GARE · 11 MIN
+en: ↘ STATION · 11 MIN
+nl: ↘ STATION · 11 MIN
+
+fr: © contributeurs OpenStreetMap
+en: © OpenStreetMap contributors
+nl: © OpenStreetMap-bijdragers
+
+fr: Qui vous accueille
+en: Who will welcome you
+nl: Wie jullie ontvangt
+
+fr: L'équipe
+en: The team
+nl: Het team
+
+fr: L'équipe devant les étagères de bouteilles
+en: The team in front of the bottle shelves
+nl: Het team voor de rekken met flessen
+
+fr: Page suivante
+en: Next page
+nl: Volgende pagina
+
+fr: Visiter
+en: Visit
+nl: Bezoeken
+
+fr: Explorer
+en: Explore
+nl: Ontdekken
+
+fr: Ton e-mail
+en: Your email
+nl: Je e-mailadres
+
+fr: Merci, à bientôt !
+en: Thank you, see you soon!
+nl: Bedankt, tot binnenkort!
+
+fr: © Au Gré du Vin · L'abus d'alcool est dangereux pour la santé, à consommer avec modération.
+en: © Au Gré du Vin · Alcohol abuse is dangerous for your health. Please drink in moderation.
+nl: © Au Gré du Vin · Alcoholmisbruik schaadt de gezondheid. Drink met mate.
+
+fr: Mentions légales · Instagram
+en: Legal notice · Instagram
+nl: Juridische informatie · Instagram
+
+fr: Réservation
+en: Booking
+nl: Reservering
+
+fr: De 2 à 12
+en: 2 to 12
+nl: 2 tot 12
+
+fr: Jusqu'à 50
+en: Up to 50
+nl: Tot 50
+
+fr: Dégustation · 3 verres + planche mixte
+en: Tasting · 3 glasses + mixed board
+nl: Proeverij · 3 glazen + gemengde plank
+
+fr: Dégustation · 4 verres + planche mixte
+en: Tasting · 4 glasses + mixed board
+nl: Proeverij · 4 glazen + gemengde plank
+
+fr: Dégustation · 5 verres + planche mixte
+en: Tasting · 5 glasses + mixed board
+nl: Proeverij · 5 glazen + gemengde plank
+
+fr: Je réserve
+en: I’d like to book
+nl: Ik reserveer
+
+fr: Quel jour ?
+en: Which day?
+nl: Welke dag?
+
+fr: Auj.
+en: Today
+nl: Vand.
+
+fr: Heure d'arrivée
+en: Arrival time
+nl: Aankomst
+
+fr: Heure de départ
+en: Departure time
+nl: Vertrek
+
+fr: À quelle heure ?
+en: What time?
+nl: Hoe laat?
+
+fr: La privatisation est possible tous les jours, sauf le lundi.
+en: Private hire is available every day except Monday.
+nl: Afhuren kan elke dag, behalve op maandag.
+
+fr: Fermé le lundi · le dimanche jusqu'à 18h
+en: Closed on Mondays · Sundays until 6 pm
+nl: Maandag gesloten · zondag tot 18:00
+
+fr: Combien ?
+en: How many?
+nl: Met hoeveel?
+
+fr: 10 à 50 personnes
+en: 10 to 50 people
+nl: 10 tot 50 personen
+
+fr: 2 à 12 personnes
+en: 2 to 12 people
+nl: 2 tot 12 personen
+
+fr: Continuer
+en: Continue
+nl: Verder
+
+fr: à {h}
+en: at {h}
+nl: om {h}
+
+fr: de {a} à {b}
+en: from {a} to {b}
+nl: van {a} tot {b}
+
+fr: {n} pers.
+en: {n} people
+nl: {n} pers.
+
+fr: Tes coordonnées
+en: Your details
+nl: Je gegevens
+
+fr: Prénom et nom
+en: First and last name
+nl: Voor- en achternaam
+
+fr: Téléphone
+en: Phone
+nl: Telefoon
+
+fr: E-mail
+en: Email
+nl: E-mail
+
+fr: Type d'événement, budget, envies…
+en: Type of event, budget, wishes…
+nl: Soort evenement, budget, wensen…
+
+fr: Une allergie, une occasion ? (facultatif)
+en: Any allergies, a special occasion? (optional)
+nl: Een allergie, een gelegenheid? (optioneel)
+
+fr: ← Retour
+en: ← Back
+nl: ← Terug
+
+fr: Envoyer
+en: Send
+nl: Versturen
+
+fr: Confirmer
+en: Confirm
+nl: Bevestigen
+
+fr: Demande envoyée
+en: Request sent
+nl: Aanvraag verstuurd
+
+fr: À très vite, {n}
+en: See you soon, {n}
+nl: Tot snel, {n}
+
+fr: Oups, la demande n'est pas partie. Appelle-nous au 02 30 99 87 22 ou écris à simonperu1998@gmail.com.
+en: Oops, your request didn’t go through. Call us on +33 2 30 99 87 22 or write to simonperu1998@gmail.com.
+nl: Oeps, je aanvraag is niet verstuurd. Bel ons op +33 2 30 99 87 22 of schrijf naar simonperu1998@gmail.com.
+
+fr: L'équipe te recontacte sous 48 h.
+en: The team will get back to you within 48 hours.
+nl: Het team neemt binnen 48 uur contact met je op.
+
+fr: On te confirme très vite par téléphone ou par e-mail.
+en: We’ll confirm very soon by phone or email.
+nl: We bevestigen heel snel via telefoon of e-mail.
+
+fr: Parfait
+en: Perfect
+nl: Perfect
+
+fr: Site fait par Assouad
+en: Website by Assouad
+nl: Website door Assouad
+
+</script>
 <script id="editeur">
 /* =================== Mode édition (réservé : ouvrir avec « ✎ Modifier le site.html ») =================== */
 (function(){
@@ -1753,6 +3014,69 @@ document.addEventListener("transitionend",e=>{if(e.propertyName==="stroke-dashof
 new MutationObserver(ms=>ms.forEach(m=>{const el=m.target;if(el.classList&&el.classList.contains("draw")&&el.classList.contains("in")&&!el.dataset.solid){el.dataset.solid=1;
   const n=el.querySelectorAll(".ln").length;setTimeout(()=>el.querySelectorAll(".ln").forEach(l=>l.style.strokeDasharray="none"),2600+n*45)}})).observe(document.body,{attributes:true,attributeFilter:["class"],subtree:true});
 setTimeout(()=>document.querySelectorAll(".draw.in").forEach(el=>{if(!el.dataset.solid){el.dataset.solid=1;setTimeout(()=>el.querySelectorAll(".ln").forEach(l=>l.style.strokeDasharray="none"),2800)}}),0);
+/* =================== Langues : FR / EN / NL ===================
+   Le français du site reste la référence. Les traductions sont dans le bloc « langues », plus haut :
+   une phrase française modifiée sans mettre à jour ce bloc s'affiche en français partout. */
+const EDITION=/[?&]edition\b/.test(location.search);
+const DICO={en:new Map(),nl:new Map()};
+const net=s=>s.replace(/\u00a0/g,"&nbsp;").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();
+(function(){const b=document.getElementById("langues");if(!b)return;let k="";
+ b.textContent.split("\n").forEach(l=>{const v=l.slice(3).trim();if(l.startsWith("fr:"))k=net(v);else if(l.startsWith("en:"))DICO.en.set(k,v);else if(l.startsWith("nl:"))DICO.nl.set(k,v)})})();
+let LG=(()=>{if(EDITION)return"fr";let l=new URLSearchParams(location.search).get("lang");try{l=l||localStorage.getItem("agv_lang")}catch(e){}return DICO[l]?l:"fr"})();
+const deco=document.createElement("textarea");
+/* tr : traduction en HTML, ou null si la phrase n'est pas dans le bloc */
+function tr(s){
+ if(LG==="fr")return null;
+ const k=net(s),t=DICO[LG].get(k);if(t)return t;
+ const m=k.match(/^([\d.,/]+) €$/);if(m)return(LG==="en"?"€":"€&nbsp;")+m[1];
+ const d=k.match(/^Dessin de la bouteille : (.*)$/);if(d)return(LG==="en"?"Drawing of the bottle: ":"Tekening van de fles: ")+d[1];
+ return null;
+}
+const brut=h=>{deco.innerHTML=h;return deco.value};
+/* T : la même chose en texte, avec des valeurs à placer ({n}, {h}…) */
+const T=(s,v={})=>{const t=tr(s);return(t===null?s:brut(t)).replace(/\{(\w+)\}/g,(m,c)=>v[c]??m)};
+const euros=n=>LG==="fr"?n+" €":LG==="en"?"€"+n:"€\u00a0"+n;
+/* trad : traduit tout ce qui est écrit dans un élément, et sait revenir au français */
+function trad(n){
+ if(n.nodeType===3){
+  if(!n.nodeValue.trim())return;
+  const o=n._fr&&n.nodeValue===n._fr.out?n._fr.fr:n.nodeValue,t=tr(o);
+  const out=t===null?o:o.match(/^\s*/)[0]+brut(t)+o.match(/\s*$/)[0];
+  if(n.nodeValue!==out)n.nodeValue=out;n._fr={fr:o,out};return;
+ }
+ if(n.nodeType!==1||n.matches("script,style,.lg"))return;
+ for(const a of["alt","aria-label","placeholder"]){
+  const v=n.getAttribute(a);if(!v)continue;
+  const m=(n._at=n._at||{}),o=m[a]&&v===m[a].out?m[a].fr:v,t=tr(o),out=t===null?o:brut(t);
+  if(v!==out)n.setAttribute(a,out);m[a]={fr:o,out};
+ }
+ if(n.matches("textarea,svg:not(#plan):not(.ring)"))return;
+ if(n._ht&&n.innerHTML===n._ht.out){n.innerHTML=n._ht.fr;n._ht=null}
+ if(LG!=="fr"&&n.firstElementChild&&[...n.childNodes].some(c=>c.nodeType===3&&c.nodeValue.trim())){
+  const fr=n.innerHTML,t=tr(fr);
+  if(t!==null){n.innerHTML=t;n._ht={fr,out:n.innerHTML};return}
+ }
+ [...n.childNodes].forEach(trad);
+}
+function langue(l){
+ LG=DICO[l]&&!EDITION?l:"fr";
+ document.documentElement.lang=LG;
+ $$(".lg button").forEach(b=>{const on=b.dataset.lg===LG;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+ renderHours();renderHC();dgTexte();
+ $$("[data-dec]").forEach(e=>{if(e.textContent!=="0")e.textContent=virgule((+e.dataset.count).toFixed(+e.dataset.dec))});
+ if($("#modal").classList.contains("show"))renderB();
+ trad(document.body);titrePage();surplace();
+}
+const virgule=s=>LG==="en"?s:s.replace(".",",");
+if(EDITION)$(".lg").style.display="none";
+$(".lg").onclick=e=>{const b=e.target.closest("button"),g=$(".lg");if(!b)return;
+ if(b.dataset.lg===LG){g.classList.toggle("open");return}
+ g.classList.remove("open");
+ try{localStorage.setItem("agv_lang",b.dataset.lg)}catch(e){}
+ const u=new URL(location.href);if(u.searchParams.has("lang")){u.searchParams.delete("lang");history.replaceState(null,"",u)}
+ langue(b.dataset.lg)};
+document.addEventListener("click",e=>{if(!e.target.closest(".lg"))$(".lg").classList.remove("open")});
+
 $$("[data-ill]").forEach(mount);
 
 /* =================== Données =================== */
@@ -1797,7 +3121,9 @@ const STORY=[
 ];
 
 const toMin=h=>{const[a,b]=h.split(":").map(Number);return a*60+b};
-const fmtH=h=>h.replace(":","h").replace("h00","h");
+const frH=h=>h.replace(":","h").replace("h00","h");
+const fmtH=h=>{if(LG==="fr")return frH(h);if(LG==="nl")return h;const[a,b]=h.split(":").map(Number);return(a%12||12)+(b?":"+String(b).padStart(2,"0"):"")+(a%24<12?" am":" pm")};
+const jour=d=>T(DAYN[d]),jourC=d=>jour(d).slice(0,LG==="nl"?2:3);
 
 /* =================== Header & menu =================== */
 const hdr=$("#hdr");
@@ -1820,21 +3146,21 @@ function renderHours(){
  for(let i=0;i<60;i++){
   const t=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),dd=t.getDay(),hh=closureOn(t)?null:HOURS[dd];
   if(!hh)continue;
-  if(i===0){if(m>=toMin(hh[0])&&m<toMin(hh[1])){on=true;txt="Ouvert · jusqu'à "+fmtH(hh[1]);break}if(m<toMin(hh[0])){txt="Fermé · ouvre à "+fmtH(hh[0]);break}continue}
-  txt="Fermé · "+(todayC&&todayC.motif?todayC.motif+" · ":"")+(todayC?"réouverture ":"ouvre ")+(i===1?"demain":i<7?DAYN[dd].toLowerCase():"le "+frD(ymd(t)))+" à "+fmtH(hh[0]);break;
+  if(i===0){if(m>=toMin(hh[0])&&m<toMin(hh[1])){on=true;txt=T("Ouvert · jusqu'à {h}",{h:fmtH(hh[1])});break}if(m<toMin(hh[0])){txt=T("Fermé · ouvre à {h}",{h:fmtH(hh[0])});break}continue}
+  txt=T("Fermé")+" · "+(todayC&&todayC.motif?todayC.motif+" · ":"")+T(todayC?"réouverture {j} à {h}":"ouvre {j} à {h}",{j:i===1?T("demain"):i<7?(LG==="en"?jour(dd):jour(dd).toLowerCase()):T("le {d}",{d:frD(ymd(t))}),h:fmtH(hh[0])});break;
  }
- if(!txt)txt="Fermé";
+ if(!txt)txt=T("Fermé");
  ["#pill","#pill2"].forEach(id=>{const el=$(id);if(!el)return;el.classList.toggle("on",on);el.querySelector("span").textContent=txt});
  const soon=CLOSURES.filter(c=>c.du&&(c.au||c.du)>=ymd(now)&&c.du<=ymd(new Date(now.getTime()+60*864e5))).sort((x,y)=>x.du<y.du?-1:1);
- $("#hours").innerHTML=[1,2,3,4,5,6,0].map(x=>{const hh=HOURS[x],isT=x===d,ex=isT&&todayC;return`<li class="${isT?"today":""} ${hh&&!ex?"":"closed"}"><span>${DAYN[x]}</span><span>${ex?"Fermé exceptionnellement":hh?fmtH(hh[0])+" – "+fmtH(hh[1]):"Fermé"}</span></li>`}).join("")
-  +soon.map(c=>`<li class="closure"><span>Fermeture exceptionnelle</span><span>${c.au&&c.au!==c.du?"du "+frD(c.du)+" au "+frD(c.au):"le "+frD(c.du)}${c.motif?" · "+c.motif:""}</span></li>`).join("");
+ $("#hours").innerHTML=[1,2,3,4,5,6,0].map(x=>{const hh=HOURS[x],isT=x===d,ex=isT&&todayC;return`<li class="${isT?"today":""} ${hh&&!ex?"":"closed"}"><span>${jour(x)}</span><span>${ex?T("Fermé exceptionnellement"):hh?fmtH(hh[0])+" – "+fmtH(hh[1]):T("Fermé")}</span></li>`}).join("")
+  +soon.map(c=>`<li class="closure"><span>${T("Fermeture exceptionnelle")}</span><span>${c.au&&c.au!==c.du?T("du {a} au {b}",{a:frD(c.du),b:frD(c.au)}):T("le {d}",{d:frD(c.du)})}${c.motif?" · "+c.motif:""}</span></li>`).join("");
 }
 renderHours();setInterval(renderHours,60000);
 
 /* =================== Apparition + tracé des dessins =================== */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");e.target.querySelectorAll("[data-count]").forEach(count);io.unobserve(e.target)}),{threshold:.18});
 function watch(){$$(".rv:not(.in), .draw:not(.in)").forEach(el=>{if(!el.closest(".stage"))io.observe(el)})}
-function count(el){const end=+el.dataset.count,dec=+(el.dataset.dec||0),t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1500),v=end*(1-Math.pow(1-k,3));el.textContent=dec?v.toFixed(dec).replace(".",","):Math.round(v);if(k<1)requestAnimationFrame(f)})(t0)}
+function count(el){const end=+el.dataset.count,dec=+(el.dataset.dec||0),t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1500),v=end*(1-Math.pow(1-k,3));el.textContent=dec?virgule(v.toFixed(dec)):Math.round(v);if(k<1)requestAnimationFrame(f)})(t0)}
 
 /* =================== Gamme : panneaux par couleur =================== */
 $("#rail").innerHTML=Object.entries(COLORS).map(([k,c],i)=>`
@@ -1902,24 +3228,26 @@ function renderW(){
  }
 }
 renderW();
-$("#hCave").innerHTML=[1,2,3,4,5,6,0].map(d=>`<li class="${d===new Date().getDay()?"today":""}"><span>${DAYN[d]}</span><span>${HOURS[d]?HOURS[d].map(fmtH).join(" – "):"Fermé"}</span></li>`).join("");
+function renderHC(){$("#hCave").innerHTML=[1,2,3,4,5,6,0].map(d=>`<li class="${d===new Date().getDay()?"today":""}"><span>${jour(d)}</span><span>${HOURS[d]?HOURS[d].map(fmtH).join(" – "):T("Fermé")}</span></li>`).join("")}
+renderHC();
 /* =================== Dégustation : verres qui se remplissent =================== */
 const DG_WINE=["#8E2C3A","#E9A25B","#F3E6A6","#F2C6BF","#E8D27C"],DG_NAME=["Rouge","Orange","Blanc","Rosé","Bulles"],DG_PRIX={3:36,4:44,5:59};
 let dgUid=0;
 function dgGlass(c){const id="dgc"+(dgUid++);return`<svg viewBox="0 0 60 140" class="dgl"><defs><clipPath id="${id}"><path d="M12 10 C10 42 14 64 30 68 C46 64 50 42 48 10 Z"/></clipPath></defs><g clip-path="url(#${id})"><rect class="wine" x="0" y="34" width="60" height="40" fill="${c}" opacity=".88"/></g><path class="ln" d="M12 10 C10 42 14 64 30 68 C46 64 50 42 48 10 Z"/><path class="ln" d="M30 68 V122"/><path class="ln" d="M14 126 Q30 118 46 126"/></svg>`}
 $$("[data-gl]").forEach(el=>{el.innerHTML=el.dataset.gl.split(",").map(i=>dgGlass(DG_WINE[+i])).join("")});
 (function(){const g=$(".dg-glasses");if(!g)return;const lv=[38,30,42,34,36];let h="";for(let i=0;i<5;i++){const x=70+i*78,y=40+(i%2)*14;h+=`<g transform="translate(${x} ${y}) scale(1.25)"><g clip-path="url(#dgBowl)"><rect class="fl" x="0" y="${lv[i]}" width="60" height="40" fill="${DG_WINE[i]}"/></g><path class="ln" d="M12 10 C10 42 14 64 30 68 C46 64 50 42 48 10 Z"/><path class="ln" d="M30 68 V122"/><path class="ln" d="M14 126 Q30 118 46 126"/></g>`}g.innerHTML=h;prep($(".degu-a"))})();
-let dgN=4,dgP=4;
+let dgN=4,dgP=4,dgTexte=()=>{};
 if($("#dgOpts")){
  $("#dgOpts").innerHTML=[3,4,5].map((n,k)=>`<button class="opt" data-n="${n}">${dgGlass(DG_WINE[[0,1,2][k]])}<span><b class="disp">${n} verres</b><small>+ une planche mixte pour 4</small></span><em>${DG_PRIX[n]} €<small>/ pers.</small></em></button>`).join("");
  $("#dgFlight").innerHTML=[0,1,2,3,4].map(i=>`<div class="g">${dgGlass(DG_WINE[i])}<small>${DG_NAME[i]}</small></div>`).join("");
  const dgRender=()=>{
   $$("#dgOpts .opt").forEach(o=>o.classList.toggle("on",+o.dataset.n===dgN));
   $$("#dgFlight .g").forEach((g,i)=>{g.classList.remove("full");g.classList.toggle("off",i>=dgN);if(i<dgN)setTimeout(()=>g.classList.add("full"),120+i*260)});
-  const pl=Math.ceil(dgP/4);
-  $("#dgPp").textContent=dgP+" personne"+(dgP>1?"s":"");
-  $("#dgTot").innerHTML=`${dgP} × ${DG_PRIX[dgN]} € · ${pl} planche${pl>1?"s":""} mixte${pl>1?"s":""}<b>${dgP*DG_PRIX[dgN]} €</b>`;
+  dgTexte();
  };
+ dgTexte=()=>{const pl=Math.ceil(dgP/4);
+  $("#dgPp").textContent=T(dgP>1?"{n} personnes":"{n} personne",{n:dgP});
+  $("#dgTot").innerHTML=`${dgP} × ${euros(DG_PRIX[dgN])} · ${T(pl>1?"{n} planches mixtes":"{n} planche mixte",{n:pl})}<b>${euros(dgP*DG_PRIX[dgN])}</b>`};
  $$("#dgOpts .opt").forEach(o=>o.onclick=()=>{dgN=+o.dataset.n;dgRender()});
  $("#dgMn").onclick=()=>{dgP=Math.max(2,dgP-1);dgRender()};
  $("#dgPl").onclick=()=>{dgP=Math.min(12,dgP+1);dgRender()};
@@ -1940,9 +3268,9 @@ watch();
 
 /* =================== Plan =================== */
 (function(){const box=$("#mapbox"),svg=$("#plan"),tip=document.createElement("div");tip.className="ptip";box.appendChild(tip);
- const T={};$$("#leg li").forEach(li=>T[li.dataset.p]=li.querySelector("b").textContent+" · "+li.querySelector("span").textContent);
+ const nom=k=>{const li=$(`#leg li[data-p="${k}"]`);return li.querySelector("b").textContent+" · "+li.querySelector("span").textContent};
  function on(k){svg.classList.toggle("focus",!!k);$$(".poi").forEach(p=>p.classList.toggle("on",p.dataset.p===k));$$("#leg li").forEach(l=>l.classList.toggle("on",l.dataset.p===k));
-  if(k){const p=$(`.poi[data-p="${k}"]`).getBoundingClientRect(),b=box.getBoundingClientRect();tip.textContent=T[k];tip.style.left=(p.left+p.width/2-b.left)+"px";tip.style.top=(p.top-b.top)+"px";tip.classList.add("show")}else tip.classList.remove("show")}
+  if(k){const p=$(`.poi[data-p="${k}"]`).getBoundingClientRect(),b=box.getBoundingClientRect();tip.textContent=nom(k);tip.style.left=(p.left+p.width/2-b.left)+"px";tip.style.top=(p.top-b.top)+"px";tip.classList.add("show")}else tip.classList.remove("show")}
  $$("#leg li").forEach(l=>{l.onmouseenter=()=>on(l.dataset.p);l.onclick=()=>on(l.dataset.p)});$("#leg").onmouseleave=()=>on(null);
  $$(".poi").forEach(p=>{p.onmouseenter=()=>on(p.dataset.p);p.onmouseleave=()=>on(null);p.onclick=()=>on(p.dataset.p)});
 })();
@@ -1956,7 +3284,7 @@ watch();
  C.onclick=e=>{const b=e.target.closest("button");if(!b||b.dataset.k===k0)return;k0=b.dataset.k;const c=COLORS[k0];
   C.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
   g.style.setProperty("--bgc",c.bg);g.style.setProperty("--enc",c.fg);g.style.setProperty("--vin",c.wine);
-  P.classList.add("off");setTimeout(()=>{P.textContent=COLORS[k0].t;P.classList.remove("off")},300)};
+  P.classList.add("off");setTimeout(()=>{P.textContent=COLORS[k0].t;trad(P);P.classList.remove("off")},300)};
  new IntersectionObserver(es=>es.forEach(e=>g.classList.toggle("vu",e.isIntersecting)),{threshold:.1}).observe(g.querySelector(".g-fig"));
 })();
 /* =================== Pages =================== */
@@ -2007,15 +3335,16 @@ document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a)
  else if(a.href.startsWith("mailto:"))compte({a:"Clic sur l'e-mail"})});
 const ORDER=Object.keys(PAGES).filter(p=>p!=="histoire");
 document.documentElement.style.scrollBehavior="auto";
+const titrePage=()=>{const p=route.pg;document.title=(p==="accueil"?"":T(PAGES[p])+" · ")+"Au Gré du Vin · "+T("Cave à vins et dégustation")+" · Vieux-Lille"};
 function route(){
  let [pg,anc]=location.hash.replace(/^#\/?/,"").split("/");
  if(!PAGES[pg])pg="accueil";
  $$(".page").forEach(m=>m.classList.toggle("on",m.dataset.page===pg));
  $$("[data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===pg));
  $("#ov").classList.remove("open");
- document.title=(pg==="accueil"?"":PAGES[pg]+" · ")+"Au Gré du Vin · Cave à vins & dégustation · Vieux-Lille";
+ route.pg=pg;titrePage();
  const nx=pg==="histoire"?ORDER[1]:ORDER[(ORDER.indexOf(pg)+1)%ORDER.length];
- $("#next").innerHTML=`<a href="#/${nx==="accueil"?"":nx}"><div><small>Page suivante</small><span class="disp">${PAGES[nx]}</span></div><span class="arr">→</span></a>`;
+ $("#next").innerHTML=`<a href="#/${nx==="accueil"?"":nx}"><div><small>Page suivante</small><span class="disp">${PAGES[nx]}</span></div><span class="arr">→</span></a>`;trad($("#next"));
  if(pg!==route.vue){route.vue=pg;compte({p:PAGES[pg]})}
  cur=-1;
  const t=anc&&document.getElementById(anc);
@@ -2045,7 +3374,8 @@ $("#veil").onclick=closeB;$("#mX").onclick=closeB;addEventListener("keydown",e=>
 document.addEventListener("click",e=>{const b=e.target.closest("[data-book]");if(b){e.preventDefault();openBook(b.dataset.book,b.dataset.ev)}});
 const PSLOTS=(()=>{const o=[];for(let m=600;m<=1560;m+=30){const h=Math.floor(m/60)%24;o.push(String(h).padStart(2,"0")+":"+String(m%60).padStart(2,"0"))}return o})();
 const PORD=s=>{const m=toMin(s);return m<600?m+1440:m};
-const HRANGE=()=>B.type==="privat"&&B.end?"de "+fmtH(B.slot)+" à "+fmtH(B.end):"à "+fmtH(B.slot);
+const HRANGE=()=>B.type==="privat"&&B.end?T("de {a} à {b}",{a:fmtH(B.slot),b:fmtH(B.end)}):T("à {h}",{h:fmtH(B.slot)});
+const RESUME=()=>`${jour(B.day.getDay())} ${B.day.getDate()}/${B.day.getMonth()+1} ${HRANGE()} · ${T("{n} pers.",{n:B.ppl})}`;
 function days(){const o=[],d=new Date();for(let i=0;i<21;i++){const x=new Date(d);x.setDate(d.getDate()+i);o.push(x)}return o}
 function slots(date){const h=HOURS[date.getDay()];if(!h)return[];const a=toMin(h[0]),b=toMin(h[1])-90,o=[];for(let m=Math.ceil(a/30)*30;m<=b;m+=30)o.push(String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"));
  const n=new Date();if(date.toDateString()===n.toDateString()){const nm=n.getHours()*60+n.getMinutes()+30;return o.filter(s=>toMin(s)>nm)}return o}
@@ -2065,7 +3395,7 @@ function renderB(){
  const M=$("#mB");
  if(B.step===0){const ds=days();
   M.innerHTML=`<div class="m-l">Je réserve</div><div class="types">${Object.entries(TYPES).map(([k,v])=>`<button class="type ${B.type===k?"on":""}" data-t="${k}">${ILL[v.i]()}<b>${v.l}</b><small>${v.s}</small></button>`).join("")}</div>
-  <div class="m-l">Quel jour ?</div><div class="days">${ds.map((d,i)=>`<button class="day ${B.day&&B.day.toDateString()===d.toDateString()?"on":""}" data-d="${i}" ${HOURS[d.getDay()]&&(B.type==="privat"||slots(d).length)?"":"disabled"}><small>${i===0?"Auj.":DAYN[d.getDay()].slice(0,3)}</small><b>${d.getDate()}</b></button>`).join("")}</div>
+  <div class="m-l">Quel jour ?</div><div class="days">${ds.map((d,i)=>`<button class="day ${B.day&&B.day.toDateString()===d.toDateString()?"on":""}" data-d="${i}" ${HOURS[d.getDay()]&&(B.type==="privat"||slots(d).length)?"":"disabled"}><small>${i===0?"Auj.":jourC(d.getDay())}</small><b>${d.getDate()}</b></button>`).join("")}</div>
   ${B.day?(B.type==="privat"?`<div class="m-l">Heure d'arrivée</div><div class="slots">${PSLOTS.slice(0,-2).map(s=>`<button class="slot ${B.slot===s?"on":""}" data-s="${s}">${fmtH(s)}</button>`).join("")}</div>${B.slot?`<div class="m-l">Heure de départ</div><div class="slots">${PSLOTS.filter(s=>PORD(s)>=PORD(B.slot)+60).map(s=>`<button class="slot ${B.end===s?"on":""}" data-e="${s}">${fmtH(s)}</button>`).join("")}</div>`:""}`:`<div class="m-l">À quelle heure ?</div><div class="slots">${slots(B.day).map(s=>`<button class="slot ${B.slot===s?"on":""}" data-s="${s}">${fmtH(s)}</button>`).join("")}</div>`):`<p class="hint" style="margin-top:12px">${B.type==="privat"?"La privatisation est possible tous les jours, sauf le lundi.":"Fermé le lundi · le dimanche jusqu'à 18h"}</p>`}
   <div class="m-l">Combien ?</div><div class="people"><button data-pp="-1">−</button><b>${B.ppl}</b><button data-pp="1">+</button><span class="hint">${B.type==="privat"?"10 à 50 personnes":"2 à 12 personnes"}</span></div>
   <div class="m-act"><span></span><button class="btn solid" id="nx" ${B.day&&B.slot&&(B.type!=="privat"||B.end)?"":"disabled"}>Continuer</button></div>`;
@@ -2076,18 +3406,20 @@ function renderB(){
   $$("[data-pp]").forEach(b=>b.onclick=()=>{const mn=B.type==="privat"?10:B.type==="degust"?2:1,mx=B.type==="privat"?50:12;B.ppl=Math.max(mn,Math.min(mx,B.ppl+ +b.dataset.pp));renderB()});
   $("#nx").onclick=()=>{B.step=1;renderB()};
  }else if(B.step===1){
-  M.innerHTML=`<div class="recap"><b>${TYPES[B.type].l}</b> · ${DAYN[B.day.getDay()]} ${B.day.getDate()}/${B.day.getMonth()+1} ${HRANGE()} · ${B.ppl} pers.</div>
+  M.innerHTML=`<div class="recap"><b>${TYPES[B.type].l}</b> · ${RESUME()}</div>
   <div class="m-l" style="margin-top:28px">Tes coordonnées</div>
   <div class="fields"><input id="fN" placeholder="Prénom et nom" value="${B.name}"><input id="fT" placeholder="Téléphone" value="${B.tel}"><input class="full" id="fM" type="email" placeholder="E-mail" value="${B.mail}"><textarea class="full" id="fX" rows="3" placeholder="${B.type==="privat"?"Type d'événement, budget, envies…":"Une allergie, une occasion ? (facultatif)"}">${B.msg}</textarea></div>
   <div class="m-act"><button class="back" id="pv">← Retour</button><button class="btn solid" id="nx">${B.type==="privat"?"Envoyer":"Confirmer"}</button></div>`;
   const sync=()=>{B.name=$("#fN").value;B.tel=$("#fT").value;B.mail=$("#fM").value;B.msg=$("#fX").value;$("#nx").disabled=!(B.name.trim()&&(B.tel.trim()||B.mail.includes("@")))};
   $$("#mB input,#mB textarea").forEach(i=>i.oninput=sync);sync();
-  $("#pv").onclick=()=>{B.step=0;renderB()};$("#nx").onclick=()=>{$("#nx").disabled=true;sendForm(B.type==="privat"?"privatisation":"reservation",{type:TYPES[B.type].l,evenement:B.ev||"",jour:DAYN[B.day.getDay()]+" "+B.day.getDate()+"/"+(B.day.getMonth()+1)+"/"+B.day.getFullYear(),heure:fmtH(B.slot),depart:B.type==="privat"&&B.end?fmtH(B.end):"",personnes:B.ppl,nom:B.name,telephone:B.tel,email:B.mail,message:B.msg}).then(ok=>{B.err=!ok;B.step=2;renderB()})};
+  $("#pv").onclick=()=>{B.step=0;renderB()};$("#nx").onclick=()=>{$("#nx").disabled=true;sendForm(B.type==="privat"?"privatisation":"reservation",{type:TYPES[B.type].l,evenement:B.ev||"",jour:DAYN[B.day.getDay()]+" "+B.day.getDate()+"/"+(B.day.getMonth()+1)+"/"+B.day.getFullYear(),heure:frH(B.slot),depart:B.type==="privat"&&B.end?frH(B.end):"",personnes:B.ppl,nom:B.name,telephone:B.tel,email:B.mail,message:B.msg+(LG==="fr"?"":(B.msg?"\n\n":"")+"(Demande faite sur la version "+(LG==="en"?"anglaise":"néerlandaise")+" du site.)")}).then(ok=>{B.err=!ok;B.step=2;renderB()})};
  }else{
-  M.innerHTML=`<div class="done"><div class="draw" id="dIll">${ILL.glass("#9A4E3A")}</div><h4 class="disp">${B.type==="privat"?"Demande envoyée":"À très vite, "+(B.name.split(" ")[0]||"")}</h4>
-  <p>${TYPES[B.type].l} · ${DAYN[B.day.getDay()]} ${B.day.getDate()}/${B.day.getMonth()+1} ${HRANGE()} · ${B.ppl} pers.<br>${B.err?"Oups, la demande n'est pas partie. Appelle-nous au 02 30 99 87 22 ou écris à simonperu1998@gmail.com.":B.type==="privat"?"L'équipe te recontacte sous 48 h.":"On te confirme très vite par téléphone ou par e-mail."}</p><button class="btn solid" style="margin-top:26px" id="fin">Parfait</button></div>`;
+  M.innerHTML=`<div class="done"><div class="draw" id="dIll">${ILL.glass("#9A4E3A")}</div><h4 class="disp">${B.type==="privat"?"Demande envoyée":T("À très vite, {n}",{n:B.name.split(" ")[0]||""})}</h4>
+  <p>${T(TYPES[B.type].l)} · ${RESUME()}<br>${B.err?"Oups, la demande n'est pas partie. Appelle-nous au 02 30 99 87 22 ou écris à simonperu1998@gmail.com.":B.type==="privat"?"L'équipe te recontacte sous 48 h.":"On te confirme très vite par téléphone ou par e-mail."}</p><button class="btn solid" style="margin-top:26px" id="fin">Parfait</button></div>`;
   prep($("#dIll"));requestAnimationFrame(()=>requestAnimationFrame(()=>$("#dIll").classList.add("in")));
   $("#fin").onclick=closeB;
  }
+ trad($("#modal"));
 }
+langue(LG);
 </script></body></html>

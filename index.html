@@ -3302,10 +3302,11 @@ watch();
 
 
 /* =================== Le geste =================== */
-(function(){const g=$("#geste");if(!g)return;const P=g.querySelector(".g-p"),C=g.querySelector(".g-c"),K=["blanc","rouge","orange","rose"];let k0="blanc";
+(function(){const g=$("#geste");if(!g)return;const P=g.querySelector(".g-p"),C=g.querySelector(".g-c"),K=["blanc","rouge","orange","rose"],ROUGE={bg:"#C4696C",fg:"#1B1D1C",wine:"#8E2C3A"}; /* rouge adouci : le dessin reste en noir */
+ let k0="blanc";
  C.innerHTML=K.map(k=>`<button data-k="${k}" aria-pressed="${k===k0}" style="--w:${COLORS[k].wine}"><i></i>${COLORS[k].l}</button>`).join("");
  P.textContent=COLORS[k0].t;
- C.onclick=e=>{const b=e.target.closest("button");if(!b||b.dataset.k===k0)return;k0=b.dataset.k;const c=COLORS[k0];
+ C.onclick=e=>{const b=e.target.closest("button");if(!b||b.dataset.k===k0)return;k0=b.dataset.k;const c=k0==="rouge"?ROUGE:COLORS[k0];
   C.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
   g.style.setProperty("--bgc",c.bg);g.style.setProperty("--enc",c.fg);g.style.setProperty("--vin",c.wine);
   P.classList.add("off");setTimeout(()=>{P.textContent=COLORS[k0].t;trad(P);P.classList.remove("off")},300)};

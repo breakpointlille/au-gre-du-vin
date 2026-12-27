@@ -3255,7 +3255,7 @@ renderW();
 function renderHC(){$("#hCave").innerHTML=[1,2,3,4,5,6,0].map(d=>`<li class="${d===new Date().getDay()?"today":""}"><span>${jour(d)}</span><span>${HOURS[d]?HOURS[d].map(fmtH).join(" – "):T("Fermé")}</span></li>`).join("")}
 renderHC();
 /* =================== Dégustation : verres qui se remplissent =================== */
-const DG_WINE=["#8E2C3A","#E9A25B","#F3E6A6","#F2C6BF","#E8D27C"],DG_NAME=["Rouge","Orange","Blanc","Rosé","Bulles"],DG_PRIX={3:36,4:44,5:59};
+const DG_WINE=["#8E2C3A","#E9A25B","#F3E6A6","#F2C6BF","#E8D27C"],DG_NAME=["Rouge","Orange","Blanc","Rosé","Bulles"],DG_PRIX={3:36,4:44,5:52};
 let dgUid=0;
 function dgGlass(c){const id="dgc"+(dgUid++);return`<svg viewBox="0 0 60 140" class="dgl"><defs><clipPath id="${id}"><path d="M12 10 C10 42 14 64 30 68 C46 64 50 42 48 10 Z"/></clipPath></defs><g clip-path="url(#${id})"><rect class="wine" x="0" y="34" width="60" height="40" fill="${c}" opacity=".88"/></g><path class="ln" d="M12 10 C10 42 14 64 30 68 C46 64 50 42 48 10 Z"/><path class="ln" d="M30 68 V122"/><path class="ln" d="M14 126 Q30 118 46 126"/></svg>`}
 $$("[data-gl]").forEach(el=>{el.innerHTML=el.dataset.gl.split(",").map(i=>dgGlass(DG_WINE[+i])).join("")});

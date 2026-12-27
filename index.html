@@ -814,7 +814,7 @@ footer .bot{display:flex;justify-content:space-between;padding-top:30px;font-siz
     <div class="rv" style="margin-bottom:50px"><div class="kick" style="color:var(--brique)" data-t="43">Au Gré du Vin, c'est aussi</div><h2 class="disp h2" style="margin-top:16px" data-t="44">Quatre façons<br>de venir</h2></div>
     <div class="tz">
       <a href="#/deguster" class="tile" style="--bg:var(--sapin);--fg:var(--creme)"><span class="num" data-t="45">01</span><div class="art draw" data-ill="glass" data-fill="#9A4E3A"></div><h3 class="disp" data-t="46">Sur place</h3><p data-t="47">Un grand verre, une assiette de saison.</p><span class="lnk" data-t="48">Découvrir <span>→</span></span></a>
-      <a href="#/degustation" class="tile tile-new" style="--bg:var(--bordeaux);--fg:var(--creme)"><span class="num" data-t="49">02</span><div class="art"><span class="mini big" data-gl="0,2,1,3"></span></div><h3 class="disp" data-t="50">Dégustation</h3><p data-t="51">De 2 à 12 : 3, 4 ou 5 verres et une planche mix.</p><span class="lnk" data-t="52">Découvrir <span>→</span></span></a>
+      <a href="#/degustation" class="tile tile-new" style="--bg:var(--bordeaux);--fg:var(--creme)"><span class="num" data-t="49">02</span><div class="art"><span class="mini big" data-gl="0,2,1,3"></span></div><h3 class="disp" data-t="50">Dégustation</h3><p data-t="51">De 2 à 12 : 3, 4 ou 5 verres et une planche mixte.</p><span class="lnk" data-t="52">Découvrir <span>→</span></span></a>
       <a href="#/agenda" class="tile" style="--bg:var(--or);--fg:var(--ink)"><span class="num" data-t="53">03</span><div class="art draw" data-ill="grapes"></div><h3 class="disp" data-t="54">Agenda</h3><p data-t="55">Dégustations et soirées avec les vignerons.</p><span class="lnk" data-t="56">Voir les dates <span>→</span></span></a>
       <a href="#/privatiser" class="tile" style="--bg:var(--brique);--fg:var(--creme)"><span class="num" data-t="57">04</span><div class="art draw" data-ill="barrel"></div><h3 class="disp" data-t="58">Privatiser</h3><p data-t="59">La cave pour vous, jusqu'à 50 personnes.</p><span class="lnk" data-t="60">Organiser <span>→</span></span></a>
     </div>
@@ -957,8 +957,8 @@ footer .bot{display:flex;justify-content:space-between;padding-top:30px;font-siz
 </section>
 </main>
 <main class="page" data-page="degustation">
-<section class="phead"><div class="wrap ph-in"><div class="rv"><div class="crumb" data-t="126"><a href="#/">Accueil</a><span>/</span>Dégustation</div><div class="kick" style="color:var(--or)" data-t="127">De 2 à 12 personnes</div><h1 class="disp" data-t="128">La<br>dégustation</h1><p data-t="129">Venez déguster nos vins entre amis, en famille ou entre collègues : plusieurs verres choisis par l'équipe, et une planche mix à partager.</p><div class="dg-chips"><span data-t="130">3 · 4 · 5 verres</span><span data-t="131">Planche mix pour 4</span><span data-t="132">Dès 36 € / pers.</span></div></div>
-    <svg class="draw degu-a" viewBox="0 0 520 330" aria-label="Cinq verres de vin et une planche mix">
+<section class="phead"><div class="wrap ph-in"><div class="rv"><div class="crumb" data-t="126"><a href="#/">Accueil</a><span>/</span>Dégustation</div><div class="kick" style="color:var(--or)" data-t="127">De 2 à 12 personnes</div><h1 class="disp" data-t="128">La<br>dégustation</h1><p data-t="129">Venez déguster nos vins entre amis, en famille ou entre collègues : plusieurs verres choisis par l'équipe, et une planche mixte à partager.</p><div class="dg-chips"><span data-t="130">3 · 4 · 5 verres</span><span data-t="131">Planche mixte pour 4</span><span data-t="132">Dès 36 € / pers.</span></div></div>
+    <svg class="draw degu-a" viewBox="0 0 520 330" aria-label="Cinq verres de vin et une planche mixte">
       <defs><clipPath id="dgBowl"><path d="M12 10 C10 42 14 64 30 68 C46 64 50 42 48 10 Z"></path></clipPath></defs>
       <g class="dg-glasses"></g>
       <g transform="translate(70 214)">
@@ -1823,19 +1823,19 @@ $$("[data-gl]").forEach(el=>{el.innerHTML=el.dataset.gl.split(",").map(i=>dgGlas
 (function(){const g=$(".dg-glasses");if(!g)return;const lv=[38,30,42,34,36];let h="";for(let i=0;i<5;i++){const x=70+i*78,y=40+(i%2)*14;h+=`<g transform="translate(${x} ${y}) scale(1.25)"><g clip-path="url(#dgBowl)"><rect class="fl" x="0" y="${lv[i]}" width="60" height="40" fill="${DG_WINE[i]}"/></g><path class="ln" d="M12 10 C10 42 14 64 30 68 C46 64 50 42 48 10 Z"/><path class="ln" d="M30 68 V122"/><path class="ln" d="M14 126 Q30 118 46 126"/></g>`}g.innerHTML=h;prep($(".degu-a"))})();
 let dgN=4,dgP=4;
 if($("#dgOpts")){
- $("#dgOpts").innerHTML=[3,4,5].map((n,k)=>`<button class="opt" data-n="${n}">${dgGlass(DG_WINE[[0,1,2][k]])}<span><b class="disp">${n} verres</b><small>+ une planche mix pour 4</small></span><em>${DG_PRIX[n]} €<small>/ pers.</small></em></button>`).join("");
+ $("#dgOpts").innerHTML=[3,4,5].map((n,k)=>`<button class="opt" data-n="${n}">${dgGlass(DG_WINE[[0,1,2][k]])}<span><b class="disp">${n} verres</b><small>+ une planche mixte pour 4</small></span><em>${DG_PRIX[n]} €<small>/ pers.</small></em></button>`).join("");
  $("#dgFlight").innerHTML=[0,1,2,3,4].map(i=>`<div class="g">${dgGlass(DG_WINE[i])}<small>${DG_NAME[i]}</small></div>`).join("");
  const dgRender=()=>{
   $$("#dgOpts .opt").forEach(o=>o.classList.toggle("on",+o.dataset.n===dgN));
   $$("#dgFlight .g").forEach((g,i)=>{g.classList.remove("full");g.classList.toggle("off",i>=dgN);if(i<dgN)setTimeout(()=>g.classList.add("full"),120+i*260)});
   const pl=Math.ceil(dgP/4);
   $("#dgPp").textContent=dgP+" personne"+(dgP>1?"s":"");
-  $("#dgTot").innerHTML=`${dgP} × ${DG_PRIX[dgN]} € · ${pl} planche${pl>1?"s":""} mix<b>${dgP*DG_PRIX[dgN]} €</b>`;
+  $("#dgTot").innerHTML=`${dgP} × ${DG_PRIX[dgN]} € · ${pl} planche${pl>1?"s":""} mixte${pl>1?"s":""}<b>${dgP*DG_PRIX[dgN]} €</b>`;
  };
  $$("#dgOpts .opt").forEach(o=>o.onclick=()=>{dgN=+o.dataset.n;dgRender()});
  $("#dgMn").onclick=()=>{dgP=Math.max(2,dgP-1);dgRender()};
  $("#dgPl").onclick=()=>{dgP=Math.min(12,dgP+1);dgRender()};
- $("#dgBook").onclick=e=>{e.preventDefault();openBook("degust","Dégustation · "+dgN+" verres + planche mix");B.ppl=dgP;renderB()};
+ $("#dgBook").onclick=e=>{e.preventDefault();openBook("degust","Dégustation · "+dgN+" verres + planche mixte");B.ppl=dgP;renderB()};
  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)dgRender()}),{threshold:.3}).observe($("#dgFlight"));
 }
 /* Accueil : les tuiles apparaissent toutes ensemble quand on arrive dessus */
@@ -1967,8 +1967,8 @@ function renderB(){
  const M=$("#mB");
  if(B.step===0){const ds=days();
   M.innerHTML=`<div class="m-l">Je réserve</div><div class="types">${Object.entries(TYPES).map(([k,v])=>`<button class="type ${B.type===k?"on":""}" data-t="${k}">${ILL[v.i]()}<b>${v.l}</b><small>${v.s}</small></button>`).join("")}</div>
-  <div class="m-l">Quel jour ?</div><div class="days">${ds.map((d,i)=>`<button class="day ${B.day&&B.day.toDateString()===d.toDateString()?"on":""}" data-d="${i}" ${B.type==="privat"||(HOURS[d.getDay()]&&slots(d).length)?"":"disabled"}><small>${i===0?"Auj.":DAYN[d.getDay()].slice(0,3)}</small><b>${d.getDate()}</b></button>`).join("")}</div>
-  ${B.day?(B.type==="privat"?`<div class="m-l">Heure d'arrivée</div><div class="slots">${PSLOTS.slice(0,-2).map(s=>`<button class="slot ${B.slot===s?"on":""}" data-s="${s}">${fmtH(s)}</button>`).join("")}</div>${B.slot?`<div class="m-l">Heure de départ</div><div class="slots">${PSLOTS.filter(s=>PORD(s)>=PORD(B.slot)+60).map(s=>`<button class="slot ${B.end===s?"on":""}" data-e="${s}">${fmtH(s)}</button>`).join("")}</div>`:""}`:`<div class="m-l">À quelle heure ?</div><div class="slots">${slots(B.day).map(s=>`<button class="slot ${B.slot===s?"on":""}" data-s="${s}">${fmtH(s)}</button>`).join("")}</div>`):`<p class="hint" style="margin-top:12px">${B.type==="privat"?"La privatisation est possible tous les jours, même le lundi.":"Fermé le lundi · le dimanche jusqu'à 18h"}</p>`}
+  <div class="m-l">Quel jour ?</div><div class="days">${ds.map((d,i)=>`<button class="day ${B.day&&B.day.toDateString()===d.toDateString()?"on":""}" data-d="${i}" ${HOURS[d.getDay()]&&(B.type==="privat"||slots(d).length)?"":"disabled"}><small>${i===0?"Auj.":DAYN[d.getDay()].slice(0,3)}</small><b>${d.getDate()}</b></button>`).join("")}</div>
+  ${B.day?(B.type==="privat"?`<div class="m-l">Heure d'arrivée</div><div class="slots">${PSLOTS.slice(0,-2).map(s=>`<button class="slot ${B.slot===s?"on":""}" data-s="${s}">${fmtH(s)}</button>`).join("")}</div>${B.slot?`<div class="m-l">Heure de départ</div><div class="slots">${PSLOTS.filter(s=>PORD(s)>=PORD(B.slot)+60).map(s=>`<button class="slot ${B.end===s?"on":""}" data-e="${s}">${fmtH(s)}</button>`).join("")}</div>`:""}`:`<div class="m-l">À quelle heure ?</div><div class="slots">${slots(B.day).map(s=>`<button class="slot ${B.slot===s?"on":""}" data-s="${s}">${fmtH(s)}</button>`).join("")}</div>`):`<p class="hint" style="margin-top:12px">${B.type==="privat"?"La privatisation est possible tous les jours, sauf le lundi.":"Fermé le lundi · le dimanche jusqu'à 18h"}</p>`}
   <div class="m-l">Combien ?</div><div class="people"><button data-pp="-1">−</button><b>${B.ppl}</b><button data-pp="1">+</button><span class="hint">${B.type==="privat"?"10 à 50 personnes":"2 à 12 personnes"}</span></div>
   <div class="m-act"><span></span><button class="btn solid" id="nx" ${B.day&&B.slot&&(B.type!=="privat"||B.end)?"":"disabled"}>Continuer</button></div>`;
   $$(".type").forEach(b=>b.onclick=()=>{B.type=b.dataset.t;B.slot=null;B.end=null;if(B.type==="privat"&&B.ppl<10)B.ppl=20;if(B.type!=="privat"&&B.ppl>12)B.ppl=2;if(B.type!=="privat"&&B.day&&!(HOURS[B.day.getDay()]&&slots(B.day).length))B.day=null;renderB()});

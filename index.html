@@ -1884,6 +1884,40 @@ if(!CAVE_VISIBLE)delete PAGES.cave;
  const n=$$(".teasers .tz .tile").filter(vis).length,h=$(".teasers h2");
  if(h)h.innerHTML=["","Une","Deux","Trois","Quatre","Cinq"][n]+" façons<br>de venir";
 })();
+/* =================== Compteur de visites (anonyme, sans cookie) ===================
+   Ouvrir augreduvin.fr/?moi=1 sur un appareil pour ne plus le compter (?moi=0 pour le compter à nouveau). */
+const COMPTEUR="https://script.google.com/macros/s/AKfycbyOtShDcWxoPkoXW22gTLUfK_ldMMpqa-WJ6bhKE-zdcpCSiSK5q5DlFR1zHvui8EI/exec";
+const compte=(()=>{
+ const rien=()=>{};
+ try{
+  const q=new URLSearchParams(location.search);
+  if(q.get("moi")==="1")localStorage.setItem("agv_moi","1");
+  if(q.get("moi")==="0")localStorage.removeItem("agv_moi");
+  if(!/(^|\.)augreduvin\.fr$/.test(location.hostname)||q.has("edition")||navigator.webdriver||localStorage.getItem("agv_moi"))return rien;
+  const code=()=>"v"+Math.random().toString(36).slice(2,9).padEnd(7,"0"),an=396*864e5;
+  let [id,ne]=(localStorage.getItem("agv_v")||"").split("|");
+  if(!id||!(Date.now()-ne<an)){id=code();localStorage.setItem("agv_v",id+"|"+Date.now())}
+  let [visite,venu,vu]=(sessionStorage.getItem("agv_s")||"").split("|");
+  if(!visite||!(Date.now()-vu<18e5)){
+   visite=code();venu=q.get("src")||"";
+   if(!venu){
+    let h="";try{h=new URL(document.referrer).hostname.replace(/^www\./,"")}catch(e){}
+    if(h===location.hostname.replace(/^www\./,""))h="";
+    const t=h+" "+navigator.userAgent;
+    venu=/instagram/i.test(t)?"Instagram":/facebook|FBAN|FBAV/i.test(t)?"Facebook":/(^|\.)google\./.test(h)?"Google":h||"Accès direct";
+   }
+   venu=venu.replace(/\|/g," ").slice(0,40);
+  }
+  const m=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?"Téléphone":"Ordinateur";
+  return o=>{try{
+   sessionStorage.setItem("agv_s",visite+"|"+venu+"|"+Date.now());
+   fetch(COMPTEUR+"?"+new URLSearchParams({...o,s:venu,m,id,v:visite}),{mode:"no-cors",keepalive:true}).catch(rien);
+  }catch(e){}};
+ }catch(e){return rien}
+})();
+document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a)return;
+ if(a.href.includes("google.com/maps"))compte({a:"Clic sur Itinéraire"});
+ else if(a.href.startsWith("mailto:"))compte({a:"Clic sur l'e-mail"})});
 const ORDER=Object.keys(PAGES);
 document.documentElement.style.scrollBehavior="auto";
 function route(){
@@ -1895,6 +1929,7 @@ function route(){
  document.title=(pg==="accueil"?"":PAGES[pg]+" · ")+"Au Gré du Vin · Cave à vins & dégustation · Vieux-Lille";
  const nx=ORDER[(ORDER.indexOf(pg)+1)%ORDER.length];
  $("#next").innerHTML=`<a href="#/${nx==="accueil"?"":nx}"><div><small>Page suivante</small><span class="disp">${PAGES[nx]}</span></div><span class="arr">→</span></a>`;
+ if(pg!==route.vue){route.vue=pg;compte({p:PAGES[pg]})}
  cur=-1;
  const t=anc&&document.getElementById(anc);
  if(t)setTimeout(()=>t.scrollIntoView(),60);else scrollTo(0,0);
@@ -1922,7 +1957,9 @@ const full=(d,s)=>(d.getDate()*3+toMin(s)/30)%7===0;
 const ENVOI="https://script.google.com/macros/s/AKfycbz5U5QUrWfNEx_nGHsMdJP68bri51JM6XoiFhY5yg1ivJW4fxzTtPsme5x67gR7yszMWA/exec";
 function sendForm(name,data){
  const body=new URLSearchParams({"form-name":name,...data}).toString();
- return fetch(ENVOI,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body}).then(r=>r.json()).then(j=>j.ok===true).catch(()=>false);
+ return fetch(ENVOI,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body}).then(r=>r.json()).then(j=>j.ok===true).catch(()=>false).then(ok=>{
+  if(ok)compte({a:{reservation:"Demande de dégustation",privatisation:"Demande de privatisation",lettre:"Inscription à la lettre"}[name]});
+  return ok});
 }
 function renderB(){
  $$(".m-steps i").forEach((el,i)=>el.classList.toggle("on",i<=B.step));

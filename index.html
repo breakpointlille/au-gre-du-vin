@@ -3098,7 +3098,7 @@ $(".lg").onclick=e=>{const b=e.target.closest("button"),g=$(".lg");if(!b)return;
  g.classList.remove("open");
  try{localStorage.setItem("agv_lang",b.dataset.lg)}catch(e){}
  const u=new URL(location.href);if(u.searchParams.has("lang")){u.searchParams.delete("lang");history.replaceState(null,"",u)}
- langue(b.dataset.lg)};
+ langue(b.dataset.lg);compte({p:PAGES[route.pg]})};
 document.addEventListener("click",e=>{if(!e.target.closest(".lg"))$(".lg").classList.remove("open")});
 
 $$("[data-ill]").forEach(mount);
@@ -3351,7 +3351,7 @@ const compte=(()=>{
   const m=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?"Téléphone":"Ordinateur";
   return o=>{try{
    sessionStorage.setItem("agv_s",visite+"|"+venu+"|"+Date.now());
-   fetch(COMPTEUR+"?"+new URLSearchParams({...o,s:venu,m,id,v:visite}),{mode:"no-cors",keepalive:true}).catch(rien);
+   fetch(COMPTEUR+"?"+new URLSearchParams({...o,s:venu,m,id,v:visite,l:LG}),{mode:"no-cors",keepalive:true}).catch(rien);
   }catch(e){}};
  }catch(e){return rien}
 })();
